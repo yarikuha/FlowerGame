@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>花語小舖</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+/* Layout concept: a paper-grey flower counter. Customer note on the left, the vase on a
+   brush-streaked wall in the middle, flower buckets underneath, and a phone docked on the right
+   that collects reviews and the flower-language guide. */
+:root{
+  --bg:#e7e0dd; --bg2:#f1eae6; --panel:#f8f3ef; --ink:#3d2632; --ink2:#7b5c68; --line:#cdbcbb;
+  --primary:#b83a5c; --on-primary:#ffffff; --rose:#d4687a; --blush:#f3c4c6; --mauve:#7a5a87;
+  --sage:#5f8a52; --star:#e59a2e; --ghost:#9fabb5; --warn:#b2433d;
+  --chip:#f1dcd9; --chip-ink:#6d3b4c; --shadow:rgba(122,90,135,.25);
+  --streak1:#f1b6be; --streak2:#f7d0c2; --streak3:#e7a9ba; --grain:.32;
+  --ph-bg:#fbf3ee; --ph-ink:#3d2632; --ph-ink2:#8a6b77; --ph-card:#ffffff; --ph-line:#ecd9d4;
+  --f-display:'Noto Serif TC','Songti TC','PMingLiU',serif;
+  --f-body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;
+  --f-hand:'Caveat','Segoe Script',cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#221a20; --bg2:#2d2229; --panel:#35282f; --ink:#f5e7e1; --ink2:#c7aab4; --line:#56434d;
+  --primary:#e0607e; --rose:#ea8b9c; --blush:#6b3a47; --chip:#4b343d; --chip-ink:#f3cdd3;
+  --shadow:rgba(0,0,0,.45); --streak1:#7a3d4c; --streak2:#7a5042; --streak3:#6a3a56;
+  --ghost:#74838f; --star:#f0b04a; --warn:#ff8f86; --grain:.12; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#221a20; --bg2:#2d2229; --panel:#35282f; --ink:#f5e7e1; --ink2:#c7aab4; --line:#56434d;
+  --primary:#e0607e; --rose:#ea8b9c; --blush:#6b3a47; --chip:#4b343d; --chip-ink:#f3cdd3;
+  --shadow:rgba(0,0,0,.45); --streak1:#7a3d4c; --streak2:#7a5042; --streak3:#6a3a56;
+  --ghost:#74838f; --star:#f0b04a; --warn:#ff8f86; --grain:.12; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);
+  padding-block:14px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:var(--grain);mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .33  0 0 0 0 .36  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.25;text-wrap:balance}
+
+#app{max-width:1240px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{width:38px;height:38px}
+.brand-name{font:800 22px/1 var(--f-display);letter-spacing:.06em}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill b{color:var(--primary)}
+.toggle{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2);cursor:pointer}
+.toggle input{accent-color:var(--primary);width:16px;height:16px}
+.btn{border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:9px 20px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 14px var(--shadow)}
+.btn.primary{background:var(--primary);color:var(--on-primary);border-color:transparent;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.phone-btn{display:none;position:relative}
+.badge{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;border-radius:99px;background:var(--primary);color:#fff;font-size:12px;line-height:20px;text-align:center;padding:0 5px}
+.badge:empty,.badge[data-n="0"]{display:none}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:22px;align-items:start;margin-top:14px}
+.stage{display:flex;flex-direction:column;gap:18px;min-width:0}
+.counter{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 14px 36px var(--shadow)}
+.cust{padding:18px;display:flex;flex-direction:column;gap:12px;border-right:1px dashed var(--line);background:var(--bg2);min-width:0}
+.cust-top{display:flex;gap:12px;align-items:center}
+.portrait{width:92px;flex:none;border-radius:20px;background:linear-gradient(160deg,var(--streak2),var(--streak1));overflow:hidden;aspect-ratio:164/190}
+.portrait svg{width:100%;height:100%;display:block}
+.cust-name{font:800 20px/1.2 var(--f-display)}
+.cust-sub{color:var(--ink2);font-size:13px}
+.bubble{position:relative;margin:2px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:14.5px}
+.note{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 14px 10px;transform:rotate(-.6deg);box-shadow:0 6px 14px var(--shadow)}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:64px;height:18px;transform:translateX(-50%) rotate(2deg);background:var(--streak2);opacity:.85;border-radius:2px}
+.note h3{font-size:14px;color:var(--ink2);margin-bottom:6px;letter-spacing:.12em}
+.note dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.note dt{font-size:13px;color:var(--ink2)}
+.note dd{margin:0;display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:12.5px;padding:1px 9px;border-radius:99px;background:var(--chip);color:var(--chip-ink);white-space:nowrap}
+.tag.need{background:var(--primary);color:var(--on-primary)}
+.tag.avoid{background:transparent;border:1px dashed var(--warn);color:var(--warn)}
+.actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.count{flex:1 0 100%;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.count b{color:var(--ink)}
+.actions .btn.primary{flex:1}
+
+.work{position:relative;min-height:380px;display:flex;flex-direction:column;align-items:center;overflow:hidden;padding:10px 6px 6px;gap:6px}
+.packbar{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 10px;max-width:100%}
+.pk-label{font-size:12px;color:var(--ink2);margin:0 2px 0 4px}
+.packbar button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:3px 12px 3px 6px;font-size:13px;cursor:pointer}
+.packbar button i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.packbar button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:transparent;font-weight:700}
+.zone rect{fill:none;stroke:var(--ghost);stroke-width:2.4;stroke-dasharray:7 8}
+.zone text{fill:var(--ghost);font:600 22px var(--f-body);text-anchor:middle}
+.zone{opacity:0;transition:opacity .2s;pointer-events:none}
+.empty .zone,.dragging .zone{opacity:.85}
+.main.discard .head{opacity:.35}
+.streak{position:absolute;top:-8%;bottom:-8%;border-radius:10px;opacity:.5;filter:blur(.4px)}
+.s1{left:5%;width:13%;background:linear-gradient(var(--streak1),var(--streak2));transform:rotate(2deg)}
+.s2{left:20%;width:7%;background:var(--streak3);opacity:.32;transform:rotate(-1.5deg)}
+.s3{right:6%;width:16%;background:linear-gradient(var(--streak2),var(--streak3));transform:rotate(1.5deg)}
+.work svg.main{position:relative;z-index:1;width:100%;max-width:540px;height:auto;display:block;touch-action:none;user-select:none}
+.head{cursor:grab}
+.popin{animation:pop .45s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.ghost circle{fill:none;stroke:var(--ghost);stroke-width:2;stroke-dasharray:5 6;opacity:.8}
+.ghost path{stroke:var(--ghost);stroke-width:2;stroke-linecap:round;opacity:.65;fill:none}
+.ghost.hot circle{stroke:var(--rose);stroke-width:3.4;opacity:1;fill:rgba(212,104,122,.12)}
+.ghost.hot path{stroke:var(--rose)}
+
+.shelf-wrap{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:16px 16px 18px;box-shadow:0 14px 36px var(--shadow)}
+.shelf-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.shelf-head h2{font-size:18px}
+.shelf-head span{font-size:13px;color:var(--ink2)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
+.fcard{appearance:none;border:1px solid var(--line);background:var(--bg2);border-radius:18px;padding:8px 6px 10px;cursor:grab;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;transition:transform .15s,box-shadow .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fcard:hover{transform:translateY(-3px);box-shadow:0 8px 18px var(--shadow)}
+.fcard svg{width:62px;height:62px;pointer-events:none}
+.fcard b{font-size:13.5px}
+.fcard .tags{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;min-height:22px}
+.fcard .tag{font-size:11.5px;padding:0 7px}
+.hints-off .fcard .tags{visibility:hidden}
+.dragghost{position:fixed;z-index:300;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;filter:drop-shadow(8px 10px 8px rgba(122,90,135,.35))}
+
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(47,26,38,.55);backdrop-filter:blur(3px);overflow:auto}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:28px;width:100%;max-width:560px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:rise .35s ease both}
+@keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.react{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.react .portrait{width:120px}
+.react .quote{margin:0;font:600 18px/1.5 var(--f-display)}
+.bigstars{font-size:30px;letter-spacing:4px;margin:6px 0 2px;color:var(--star)}
+.bigstars .off,.st .off{color:var(--line)}
+.bars{display:grid;gap:8px;margin:18px 0 6px}
+.bar{display:grid;grid-template-columns:64px 1fr 42px;gap:10px;align-items:center;font-size:13.5px}
+.bar i{display:block;height:10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.bar i u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--streak1),var(--primary));width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.tips{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:var(--bg2);font-size:14px;color:var(--ink2)}
+.tips b{color:var(--ink)}
+.reward{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.reward p{margin:0;font-size:13.5px;color:var(--ink2)}
+.daylist{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.daylist li{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+.daylist .portrait{width:44px;border-radius:12px}
+.daylist span:nth-child(2){flex:1}
+.daylist .st{color:var(--star)}
+
+.title-screen{position:fixed;inset:0;z-index:150;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
+.title-screen::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,transparent 6%,var(--streak1) 6% 17%,transparent 17% 21%,var(--streak3) 21% 25%,transparent 25% 80%,var(--streak2) 80% 94%,transparent 94%);opacity:.38}
+.title-inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;align-items:center;max-width:960px;width:100%}
+.title-inner h1{font-size:clamp(44px,8vw,72px);letter-spacing:.1em;font-weight:800}
+.title-inner .sub{font:600 18px/1.7 var(--f-display);color:var(--ink2);margin:6px 0 20px}
+.how{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:10px;max-width:440px}
+.how li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:14.5px}
+.how li::before{content:counter(s);counter-increment:s;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font:700 14px var(--f-body)}
+.how{counter-reset:s}
+.title-art{background:var(--panel);border:1px solid var(--line);border-radius:30px;box-shadow:0 20px 50px var(--shadow);padding:10px;position:relative}
+.title-art svg{width:100%;height:auto;display:block}
+.title-btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* phone */
+.phone-col{position:sticky;top:12px;display:grid;justify-items:center}
+.phone-close{display:none}
+.phone{width:300px;height:620px;border-radius:44px;padding:11px;background:linear-gradient(155deg,#6a3650,#2e1927);box-shadow:0 24px 48px rgba(46,25,39,.45),inset 0 0 0 2px rgba(255,255,255,.08)}
+.phone.buzz{animation:buzz .5s}
+@keyframes buzz{10%,50%,90%{transform:translateX(-3px) rotate(-.6deg)}30%,70%{transform:translateX(3px) rotate(.6deg)}}
+.screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:var(--ph-bg);color:var(--ph-ink);display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 4px;font-size:12px;font-weight:700;position:relative;z-index:3}
+.sbar::after{content:"";position:absolute;left:50%;top:8px;width:74px;height:20px;border-radius:99px;background:#2e1927;transform:translateX(-50%)}
+.view{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.home{background:linear-gradient(170deg,#f9d6d2,#f3e3e6 55%,#ead9ea);padding:12px 18px 24px;gap:16px;position:relative}
+.home::before{content:"";position:absolute;right:-30px;bottom:30px;width:170px;height:170px;background:radial-gradient(circle,#f4b2b6 0 28%,transparent 29%),radial-gradient(circle at 60% 40%,#f8c9bd 0 40%,transparent 41%);opacity:.5;border-radius:50%}
+.widget{background:rgba(255,255,255,.7);border-radius:24px;padding:14px 16px;position:relative;z-index:1}
+.widget small{color:var(--ph-ink2);font-size:12px}
+.widget .big{font:800 30px/1.1 var(--f-display);display:flex;align-items:baseline;gap:8px}
+.widget .big em{font:500 13px var(--f-body);font-style:normal;color:var(--ph-ink2)}
+.widget .stars{color:var(--star);letter-spacing:2px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;position:relative;z-index:1}
+.app{appearance:none;background:none;border:0;display:grid;justify-items:center;gap:5px;font-size:12px;cursor:pointer;color:var(--ph-ink);position:relative}
+.app .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(122,90,135,.25)}
+.app .ic svg{width:30px;height:30px}
+.app .badge{top:-5px;right:2px}
+.apphead{display:flex;align-items:center;gap:8px;padding:6px 14px 10px;border-bottom:1px solid var(--ph-line)}
+.apphead h3{font-size:17px;flex:1}
+.back{appearance:none;border:0;background:var(--ph-card);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;box-shadow:0 2px 6px rgba(122,90,135,.2)}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 22px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--ph-card);border-radius:18px;padding:12px 14px}
+.sum .score{font:800 36px/1 var(--f-display)}
+.dist{display:grid;gap:3px;font-size:10.5px;color:var(--ph-ink2)}
+.dist div{display:grid;grid-template-columns:10px 1fr;gap:6px;align-items:center}
+.dist i{display:block;height:5px;border-radius:9px;background:var(--ph-line);overflow:hidden}
+.dist u{display:block;height:100%;background:var(--star)}
+.rv{background:var(--ph-card);border-radius:18px;padding:12px;display:grid;gap:8px;box-shadow:0 2px 8px rgba(122,90,135,.12);animation:rise .4s both}
+.rv-head{display:flex;gap:9px;align-items:center}
+.rv-av{width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--streak2);flex:none}
+.rv-av svg{width:100%;height:100%;display:block}
+.rv-head b{font-size:13px;display:block;line-height:1.2}
+.rv-head small{font-size:11px;color:var(--ph-ink2)}
+.st{color:var(--star);font-size:13px;letter-spacing:1px;margin-left:auto;white-space:nowrap}
+.rv-body{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:start}
+.rv p{margin:0;font-size:13px;line-height:1.6}
+.rv-pic{border-radius:12px;background:linear-gradient(170deg,#f6dcd6,#ecdde8);overflow:hidden;aspect-ratio:408/500}
+.rv-pic svg{width:100%;height:100%;display:block}
+.rv-tags{display:flex;gap:4px;flex-wrap:wrap}
+.rv-tags span{font-size:11px;padding:0 8px;border-radius:99px;background:#f6e3e0;color:#7a3a4d}
+.empty{margin:auto;text-align:center;color:var(--ph-ink2);font-size:13px;padding:20px;max-width:230px}
+.empty svg{width:70px;margin-bottom:8px}
+.g-item{background:var(--ph-card);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center}
+.g-item svg{width:58px;height:58px}
+.g-item b{font-size:14px}
+.g-item p{margin:0;font-size:12.5px;color:var(--ph-ink2);line-height:1.5}
+.g-tags{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}
+.g-tags span{font-size:11px;padding:0 8px;border-radius:99px;background:#f6e3e0;color:#7a3a4d}
+.homebar{appearance:none;border:0;background:none;padding:8px 0 10px;cursor:pointer;display:grid;place-items:center}
+.homebar::before{content:"";width:100px;height:5px;border-radius:9px;background:#3d2632;opacity:.55}
+.notif{position:absolute;left:10px;right:10px;top:36px;z-index:5;background:rgba(255,255,255,.96);border-radius:18px;padding:10px 12px;font-size:12.5px;box-shadow:0 8px 20px rgba(46,25,39,.28);transform:translateY(-220%);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.3,1.3,.5,1),opacity .3s;color:var(--ph-ink)}
+.notif.show{transform:none;opacity:1;pointer-events:auto}
+.notif b{display:block;font-size:11px;color:var(--ph-ink2);font-weight:500}
+
+.mode-btn[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:transparent;font-weight:700}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.field{width:100%;font:inherit;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.namebox{display:grid;gap:6px;max-width:440px;margin:0 0 14px}
+.namebox label{font-weight:700;font-size:14px}
+.nameerr{margin:0;min-height:1.4em;color:var(--warn);font-size:13px}
+.upwrap{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;margin-top:12px;align-items:start}
+.up-pic{border-radius:16px;background:linear-gradient(170deg,var(--streak2),var(--streak1));overflow:hidden;aspect-ratio:408/500}
+.up-pic svg{width:100%;height:100%;display:block}
+.upform{display:grid;gap:6px;min-width:0}
+.tabs{display:flex;gap:6px;padding:8px 14px 0;align-items:center}
+.tabs button{border:0;background:var(--ph-card);border-radius:99px;padding:3px 12px;font-size:12px;cursor:pointer;color:var(--ph-ink)}
+.tabs button[aria-pressed="true"]{background:#b83a5c;color:#fff}
+.tabs .sp{flex:1}
+.offline{background:#fff3d9;color:#7a5a1a;border-radius:12px;padding:8px 10px;font-size:11.5px;line-height:1.5}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wk{margin:0;background:var(--ph-card);border-radius:16px;padding:8px;display:grid;gap:6px;box-shadow:0 2px 8px rgba(122,90,135,.12);animation:rise .4s both;align-content:start}
+.wk-pic{border-radius:10px;background:linear-gradient(170deg,#f6dcd6,#ecdde8);overflow:hidden;aspect-ratio:408/500}
+.wk-pic svg{width:100%;height:100%;display:block}
+.wk figcaption{display:grid;gap:1px;min-width:0}
+.wk b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk .by{font-size:11.5px;color:#b83a5c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk small{font-size:10.5px;color:var(--ph-ink2)}
+@media (max-width:520px){.upwrap{grid-template-columns:minmax(0,1fr)}.up-pic{max-width:150px}}
+@media (max-width:940px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .phone-btn{display:inline-block}
+  .phone-col{position:fixed;inset:0;z-index:120;display:none;align-content:center;background:rgba(47,26,38,.6);padding:16px;overflow:auto}
+  body.phone-open .phone-col{display:grid}
+  .phone-close{display:block;position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;border:0;background:var(--panel);font-size:22px;cursor:pointer;z-index:2}
+  .phone{height:min(620px,calc(100vh - 56px))}
+}
+@media (max-width:760px){
+  .counter{grid-template-columns:minmax(0,1fr)}
+  .cust{border-right:0;border-bottom:1px dashed var(--line)}
+  .title-inner{grid-template-columns:minmax(0,1fr)}
+  .title-art{order:-1;max-width:300px;margin:0 auto}
+  .react{grid-template-columns:minmax(0,1fr)}
+  .react .portrait{width:96px}
+  .work{min-height:300px}
+  .shelf{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="wobS" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+</svg>
+
+<div id="app">
+  <header class="top">
+    <div class="brand" id="brandMark"><span id="brandIcon"></span><span class="brand-name">花語小舖</span></div>
+    <div class="stats">
+      <span class="pill" id="playerLabel">玩家：—</span>
+      <span class="pill" id="dayLabel">已服務 0 位顧客</span>
+      <button class="btn mode-btn" id="modeBtn" type="button" aria-pressed="false">插花練習模式</button>
+      <span class="pill" id="coinLabel">營業額 <b>$0</b></span>
+      <span class="pill" id="shopStar">店評 <b>—</b></span>
+    </div>
+    <label class="toggle"><input type="checkbox" id="hintToggle" checked> 顯示花語提示</label>
+    <button class="btn phone-btn" id="phoneBtn" type="button">手機<span class="badge" id="phoneBadge" data-n="0"></span></button>
+  </header>
+
+  <div class="layout">
+    <main class="stage">
+      <section class="counter" aria-label="櫃台">
+        <aside class="cust" aria-live="polite">
+          <div class="cust-top">
+            <div class="portrait" id="portrait"></div>
+            <div><div class="cust-name" id="cName"></div><div class="cust-sub" id="cSub"></div></div>
+          </div>
+          <p class="bubble" id="cLine"></p>
+          <div class="note" id="noteBox">
+            <h3>訂單便條</h3>
+            <dl id="cNote"></dl>
+          </div>
+          <div class="actions">
+            <div class="count" id="stemCount"></div>
+            <button class="btn" id="clearBtn" type="button">重插</button>
+            <button class="btn" id="upBtn" type="button">上傳作品</button>
+            <button class="btn primary" id="submitBtn" type="button">交給顧客</button>
+          </div>
+        </aside>
+        <div class="work">
+          <div class="streak s1"></div><div class="streak s2"></div><div class="streak s3"></div>
+          <div class="packbar" id="packbar" role="group" aria-label="選擇包裝">
+            <span class="pk-label">花瓶</span>
+            <button type="button" data-p="0" aria-pressed="true"><i style="background:#f4cfc0"></i>粉彩陶瓶</button>
+            <button type="button" data-p="1" aria-pressed="false"><i style="background:#bfe1ec"></i>透明玻璃瓶</button>
+            <span class="pk-label">包裝紙</span>
+            <button type="button" data-p="2" aria-pressed="false"><i style="background:#d6b085"></i>牛皮紙</button>
+            <button type="button" data-p="3" aria-pressed="false"><i style="background:#f2bfcb"></i>粉霧紙</button>
+          </div>
+          <svg class="main" id="work" viewBox="0 40 540 510" role="img" aria-label="花瓶與花束，拖曳或點選花朵來插花"></svg>
+        </div>
+      </section>
+
+      <section class="shelf-wrap" aria-label="花桶">
+        <div class="shelf-head"><h2>花桶</h2><span>把花拖到花束裡的任何位置，或直接點一下自動放入。拖曳花束裡的花可以調整位置，點一下會拿掉，拖出範圍也會拿掉。</span></div>
+        <div class="shelf" id="shelf"></div>
+      </section>
+    </main>
+
+    <aside class="phone-col" id="phoneCol">
+      <button class="phone-close" id="phoneClose" type="button" aria-label="關閉手機">×</button>
+      <div class="phone" id="phone">
+        <div class="screen">
+          <div class="sbar"><span id="clock">09:40</span><span>●●●</span></div>
+          <div class="notif" id="notif"></div>
+
+          <section class="view home" id="vHome">
+            <div class="widget">
+              <small id="wDay">花語小舖</small>
+              <div class="big"><span id="wScore">—</span><em id="wCount">還沒有評價</em></div>
+              <div class="stars" id="wStars"></div>
+            </div>
+            <div class="apps">
+              <button class="app" id="appReviews" type="button">
+                <span class="ic" style="background:linear-gradient(150deg,#f48aa0,#c4456a)"><svg viewBox="0 0 30 30"><path d="M5 6h20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H13l-6 5v-5H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff"/><path d="M15 9l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#e59a2e"/></svg></span>
+                花評<span class="badge" id="appBadge" data-n="0"></span>
+              </button>
+              <button class="app" id="appGuide" type="button">
+                <span class="ic" style="background:linear-gradient(150deg,#9cc98a,#4f7f44)"><svg viewBox="0 0 30 30"><g fill="#fff"><circle cx="15" cy="9" r="5"/><circle cx="9.5" cy="15" r="5"/><circle cx="20.5" cy="15" r="5"/><circle cx="15" cy="19" r="5"/></g><circle cx="15" cy="14" r="3.2" fill="#f1b93a"/></svg></span>
+                花語圖鑑
+              </button>
+              <button class="app" id="appGallery" type="button">
+                <span class="ic" style="background:linear-gradient(150deg,#b79be6,#6a4aa8)"><svg viewBox="0 0 30 30"><rect x="4" y="5" width="22" height="20" rx="3" fill="#fff"/><circle cx="12" cy="13" r="3" fill="#f08ab4"/><path d="M6 23l6-6 4 4 3-3 5 5z" fill="#8bbf7a"/></svg></span>
+                作品欣賞
+              </button>
+            </div>
+          </section>
+
+          <section class="view" id="vReviews" hidden>
+            <div class="apphead"><button class="back" type="button" data-home aria-label="回主畫面">‹</button><h3>花評</h3></div>
+            <div class="scroll" id="rvScroll"></div>
+          </section>
+
+          <section class="view" id="vGuide" hidden>
+            <div class="apphead"><button class="back" type="button" data-home aria-label="回主畫面">‹</button><h3>花語圖鑑</h3></div>
+            <div class="scroll" id="gdScroll"></div>
+          </section>
+
+          <section class="view" id="vGallery" hidden>
+            <div class="apphead"><button class="back" type="button" data-home aria-label="回主畫面">‹</button><h3>作品欣賞</h3></div>
+            <div class="tabs" id="gaTabs"><button type="button" data-t="all" aria-pressed="true">全部</button><button type="button" data-t="mine" aria-pressed="false">我的</button><span class="sp"></span><button type="button" id="gaRefresh">重新整理</button></div>
+            <div class="scroll" id="gaScroll"></div>
+          </section>
+
+          <button class="homebar" id="homeBar" type="button" aria-label="回主畫面"></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="title-screen" id="title">
+  <div class="title-inner">
+    <div>
+      <h1>花語小舖</h1>
+      <p class="sub">每一朵花，都有想說的話。</p>
+      <ol class="how">
+        <li>看顧客的便條，找出他想表達的心情、喜歡的色調和要避開的意思。</li>
+        <li>從花桶挑出花語對得上的花，自由擺放位置，再選花瓶或包裝紙（共四款）。顧客對包裝也有偏好。</li>
+        <li>交給顧客後，他會在手機的「花評」留下評價。花語不確定時，翻「花語圖鑑」。</li>
+      </ol>
+      <div class="namebox"><label for="nameInput">玩家名稱</label><input class="field" id="nameInput" type="text" maxlength="12" autocomplete="nickname" placeholder="輸入名稱，會顯示在你的作品上"><p class="nameerr" id="nameErr" role="alert"></p></div>
+      <div class="title-btns">
+        <button class="btn primary" id="startBtn" type="button">開始營業</button>
+        <button class="btn" id="contBtn" type="button" hidden>繼續營業</button>
+      </div>
+    </div>
+    <div class="title-art"><svg id="titleArt" viewBox="40 40 460 510" aria-hidden="true"></svg></div>
+  </div>
+</div>
+
+<div class="overlay" id="reactOv" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="顧客的反應">
+    <div class="react">
+      <div class="portrait" id="rPortrait"></div>
+      <div>
+        <p class="quote" id="rQuote"></p>
+        <div class="bigstars" id="rStars" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="bars" id="rBars"></div>
+    <div class="tips" id="rTips"></div>
+    <div class="reward">
+      <p id="rReward"></p>
+      <div class="btns"><button class="btn" id="rUpload" type="button">上傳作品</button><button class="btn primary" id="nextBtn" type="button">完成</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="upOv" hidden style="z-index:130">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="上傳作品">
+    <h2>上傳作品</h2>
+    <div class="upwrap">
+      <div class="up-pic" id="upPic"></div>
+      <div class="upform">
+        <label for="upTitle" style="font-weight:700;font-size:14px">作品名稱（可不填）</label>
+        <input class="field" id="upTitle" type="text" maxlength="16" placeholder="例如：春日小花束">
+        <p style="color:var(--ink2);font-size:13.5px;margin:10px 0 0">作品會放進手機的「作品欣賞」，並顯示你的玩家名稱：<b id="upWho"></b></p>
+        <p id="upMsg" role="status" style="font-size:13px;margin:8px 0 0;color:var(--warn);min-height:1.4em"></p>
+      </div>
+    </div>
+    <div class="reward"><span></span><div class="btns"><button class="btn" id="upCancel" type="button">取消</button><button class="btn primary" id="upGo" type="button">上傳</button></div></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const TAU=Math.PI*2;
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ================= flower drawing (all heads centred on 0,0, about 100 units wide) ================= */
+const sk=(f,l,w=1.5)=>`fill="${f}" stroke="${l}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const rot=(a,s)=>`<g transform="rotate(${a})">${s}</g>`;
+const ring=(n,off,fn)=>{let s='';for(let i=0;i<n;i++)s+=rot(off+i*360/n,fn(i));return s};
+const pRound=(l,w)=>`M0,0C${w*1.3},${-l*.15} ${w*1.2},${-l} 0,${-l}C${-w*1.2},${-l} ${-w*1.3},${-l*.15} 0,0Z`;
+const pAcute=(l,w)=>`M0,0C${w*1.1},${-l*.25} ${w*1.1},${-l*.78} 0,${-l}C${-w*1.1},${-l*.78} ${-w*1.1},${-l*.25} 0,0Z`;
+const pFan=(l,w)=>`M0,0L${-w},${-l*.8}Q${-w*1.1},${-l} ${-w*.6},${-l*1.02}Q${-w*.3},${-l*1.14} 0,${-l}Q${w*.3},${-l*1.14} ${w*.6},${-l*1.02}Q${w*1.1},${-l} ${w},${-l*.8}Z`;
+
+const dRose=C=>{
+  let s=ring(6,8,()=>`<path d="${pRound(40,17)}" ${sk(C.base,C.line)}/><path d="${pRound(26,9)}" transform="translate(0,-4)" fill="${C.light}" opacity=".5"/>`);
+  s+=ring(5,30,()=>`<path d="${pRound(30,14)}" ${sk(C.base,C.line)}/><path d="${pRound(18,7)}" transform="translate(0,-3)" fill="${C.light}" opacity=".5"/>`);
+  s+=ring(4,12,()=>`<path d="${pRound(19,9)}" ${sk(C.dark,C.line)}/>`);
+  s+=`<path d="M-6,2C-8,-8 6,-10 7,-1C8,7 -4,9 -5,2" fill="none" stroke="${C.line}" stroke-width="1.6" stroke-linecap="round"/>`;
+  return `<g transform="scale(1,.92)">${s}</g>`;
+};
+const dSun=C=>{
+  let s=ring(16,0,()=>`<path d="${pAcute(47,7)}" ${sk(C.dark,C.line,1.3)}/>`);
+  s+=ring(16,11.25,()=>`<path d="${pAcute(41,7.5)}" ${sk(C.base,C.line,1.3)}/><path d="M0,-9L0,-30" stroke="${C.light}" stroke-width="2" opacity=".75" stroke-linecap="round"/>`);
+  const r=mulberry(7);let d='';
+  for(let i=0;i<26;i++){const a=r()*TAU,k=Math.sqrt(r())*13;d+=`<circle cx="${(Math.cos(a)*k).toFixed(1)}" cy="${(Math.sin(a)*k).toFixed(1)}" r="1.3" fill="#33190f"/>`}
+  return s+`<circle r="17" ${sk('#74452c','#3d2013',1.6)}/><circle r="11" fill="#9a6340" opacity=".7"/>${d}`;
+};
+const dLily=C=>{
+  let s=ring(3,60,()=>`<path d="${pAcute(47,14)}" ${sk(C.dark,C.line)}/>`);
+  s+=ring(3,0,()=>`<path d="${pAcute(47,14)}" ${sk(C.base,C.line)}/><path d="${pAcute(30,6)}" transform="translate(0,-3)" fill="${C.light}" opacity=".8"/><path d="M0,-5L0,-38" stroke="${C.dark}" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>`);
+  for(let k=-2;k<=2;k++){const a=k*.42,ex=Math.sin(a)*22,ey=-Math.cos(a)*22-2;
+    s+=`<path d="M0,2Q${ex*.4},${ey*.6} ${ex},${ey}" stroke="#b98a5a" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="${ex}" cy="${ey}" rx="2.6" ry="4.4" transform="rotate(${a*57} ${ex} ${ey})" ${sk('#e9a64a','#a8601f',1)}/>`}
+  return s;
+};
+const dTulip=C=>{
+  let s=`<path d="M-14,8C-19,-14 -9,-33 0,-46C9,-33 19,-14 14,8Z" ${sk(C.dark,C.line)}/>`;
+  const side=`<path d="M0,28C-27,24 -32,-6 -23,-32C-19,-40 -12,-42 -8,-37C-6,-22 -4,-6 6,12C9,21 6,26 0,28Z" ${sk(C.base,C.line)}/><path d="M-20,-24C-24,-6 -20,10 -10,18" stroke="${C.light}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  s+=`<g transform="scale(-1,1)">${side}</g>${side}`;
+  return `<g transform="translate(0,4)">${s}</g>`;
+};
+const dCarn=C=>{
+  let s=ring(10,0,()=>`<path d="${pFan(38,14)}" ${sk(C.dark,C.line,1.3)}/>`);
+  s+=ring(9,20,()=>`<path d="${pFan(30,12)}" ${sk(C.base,C.line,1.3)}/>`);
+  s+=ring(7,10,()=>`<path d="${pFan(21,10)}" ${sk(C.light,C.line,1.2)}/>`);
+  s+=ring(5,0,()=>`<path d="${pFan(11,6)}" ${sk(C.base,C.line,1.1)}/>`);
+  return s;
+};
+const dDaisy=C=>{
+  let s=ring(14,0,()=>`<path d="${pAcute(44,5.2)}" ${sk(C.base,C.line,1.2)}/><path d="M0,-12L0,-34" stroke="${C.dark}" stroke-width="1.4" opacity=".8" stroke-linecap="round"/>`);
+  return s+`<circle r="11" ${sk('#f1b93a','#b8791b',1.5)}/><circle cx="-3" cy="-3" r="4" fill="#ffe08a" opacity=".8"/>`;
+};
+const dLav=C=>{
+  let s=`<path d="M0,42C-2,10 2,-14 0,-42" stroke="#4e7a45" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const cols=[C.base,C.dark,C.light];
+  for(let i=0;i<13;i++){const y=34-i*5.6,k=1-i*.035,x=Math.sin(i*.9)*1.5;
+    for(const sd of[-1,1]){const cx=(x+sd*4.2*k).toFixed(1),cy=y.toFixed(1);
+      s+=`<ellipse cx="${cx}" cy="${cy}" rx="${(4.4*k).toFixed(1)}" ry="${(6.2*k).toFixed(1)}" transform="rotate(${sd*22} ${cx} ${cy})" ${sk(cols[(i+(sd>0?1:0))%3],C.line,1.1)}/>`}}
+  return s+`<ellipse cx="0" cy="-42" rx="3.2" ry="5.5" ${sk(C.light,C.line,1)}/>`;
+};
+const dHyd=C=>{
+  const r=mulberry(11),pal=[C.base,C.light,C.dark,'#a99be6','#9fc0f0'],N=30,pts=[];
+  for(let i=0;i<N;i++){const rr=39*Math.sqrt((i+.5)/N),th=i*2.39996;pts.push({x:Math.cos(th)*rr,y:Math.sin(th)*rr*.92,c:pal[Math.floor(r()*pal.length)],a:r()*90})}
+  pts.sort((a,b)=>a.y-b.y);
+  let s='';
+  for(const p of pts){let f='';for(let k=0;k<4;k++){const a=(p.a+k*90)*Math.PI/180;f+=`<circle cx="${(Math.cos(a)*5).toFixed(1)}" cy="${(Math.sin(a)*5).toFixed(1)}" r="5.4" fill="${p.c}" stroke="${C.line}" stroke-width="1"/>`}
+    s+=`<g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})">${f}<circle r="2" fill="#fff" opacity=".85"/></g>`}
+  return s;
+};
+const dForget=C=>{
+  const cl=[[-24,10],[2,-20],[26,6],[-2,18]];
+  let s=`<path d="M0,0L-24,10M0,0L2,-20M0,0L26,6M0,0L-2,18" stroke="#4e7a45" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  s+=[[-12,-14],[14,-12],[-30,-6],[32,-8]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="3.2" ${sk(C.dark,C.line,1)}/>`).join('');
+  for(const c of cl){let f='';for(let k=0;k<5;k++){const a=(k*72-90)*Math.PI/180;f+=`<circle cx="${(Math.cos(a)*5.4).toFixed(1)}" cy="${(Math.sin(a)*5.4).toFixed(1)}" r="4.8" ${sk(C.base,C.line,1.1)}/>`}
+    s+=`<g transform="translate(${c[0]},${c[1]}) scale(1.25)">${f}<circle r="2.5" ${sk('#ffd966','#c99a2e',.8)}/></g>`}
+  return s;
+};
+const dEuc=C=>{
+  let s=`<path d="M0,42C-6,10 6,-14 0,-44" stroke="#5f7d63" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  for(let i=0;i<6;i++){const y=34-i*13;
+    for(const sd of[-1,1])s+=`<g transform="translate(${sd*3},${y}) rotate(${sd*40})"><ellipse cx="0" cy="-10" rx="9.5" ry="11.5" ${sk(i%2?C.base:C.light,C.line,1.2)}/><path d="M0,-1L0,-20" stroke="${C.dark}" stroke-width="1" fill="none"/></g>`}
+  return s+`<ellipse cx="0" cy="-46" rx="7" ry="9" ${sk(C.light,C.line,1.2)}/>`;
+};
+const dGyp=C=>{
+  const r=mulberry(5),ends=[];let s='';
+  for(let i=0;i<7;i++){const a=(-80+i*27)*Math.PI/180;ends.push([Math.sin(a)*38,-Math.cos(a)*34+8])}
+  s+=ends.map(e=>`<path d="M0,12Q${(e[0]*.4).toFixed(1)},${((e[1]+12)/2).toFixed(1)} ${e[0].toFixed(1)},${e[1].toFixed(1)}" stroke="#7b9a6b" stroke-width="1.2" fill="none" stroke-linecap="round"/>`).join('');
+  for(const e of ends)for(let k=0;k<7;k++){const a=r()*TAU,d=r()*10;
+    s+=`<circle cx="${(e[0]+Math.cos(a)*d).toFixed(1)}" cy="${(e[1]+Math.sin(a)*d).toFixed(1)}" r="${(2.3+r()*1.5).toFixed(1)}" fill="#fff" stroke="${C.line}" stroke-width=".9"/>`}
+  return s;
+};
+
+const FL=[
+ {id:'rose_red',name:'紅玫瑰',family:'warm',tags:['熱戀','愛慕'],meaning:'熱烈的愛、我只愛你',leaf:1,thorn:1,C:{base:'#d94a5a',light:'#f58f92',dark:'#a82a45',line:'#6f1a30'},draw:dRose},
+ {id:'rose_pink',name:'粉玫瑰',family:'pink',tags:['愛慕','感恩'],meaning:'感動、初戀、愛的宣言',leaf:1,thorn:1,C:{base:'#f4a3b3',light:'#ffd3da',dark:'#d6728a',line:'#a8445f'},draw:dRose},
+ {id:'sunflower',name:'向日葵',family:'warm',tags:['希望','忠誠'],meaning:'忠誠、仰望、充滿希望',leaf:1,scale:.95,C:{base:'#f7c548',light:'#ffe48c',dark:'#e8932a',line:'#9c5a1d'},draw:dSun},
+ {id:'lily',name:'白百合',family:'white',tags:['祝福','純真'],meaning:'純潔、祝福、百年好合',leaf:1,scale:.95,C:{base:'#fff4ee',light:'#ffffff',dark:'#f2c4cc',line:'#c4838f'},draw:dLily},
+ {id:'tulip',name:'鬱金香',family:'warm',tags:['體貼','愛慕'],meaning:'體貼、愛的告白',leaf:1,C:{base:'#f6a47c',light:'#ffd2b2',dark:'#e0705a',line:'#a2433a'},draw:dTulip},
+ {id:'carnation',name:'康乃馨',family:'pink',tags:['感恩','體貼'],meaning:'感恩、溫柔的母愛',leaf:1,C:{base:'#f290a8',light:'#ffc4d2',dark:'#cf5a7c',line:'#9a3a58'},draw:dCarn},
+ {id:'daisy',name:'雛菊',family:'white',tags:['純真','希望'],meaning:'純真、天真、藏在心裡的希望',leaf:1,C:{base:'#fffaf0',light:'#ffffff',dark:'#ecdcc4',line:'#b09572'},draw:dDaisy},
+ {id:'lavender',name:'薰衣草',family:'cool',tags:['寧靜','思念'],meaning:'等待愛情、寧靜、思念',leaf:0,C:{base:'#9b7fc7',light:'#c9b3ec',dark:'#6f55a3',line:'#4b3777'},draw:dLav},
+ {id:'hydrangea',name:'繡球花',family:'cool',tags:['團圓','祝福'],meaning:'團圓、圓滿、美滿的祝福',leaf:1,scale:.95,C:{base:'#8fa9e6',light:'#c8d6f8',dark:'#6177c4',line:'#3f4f94'},draw:dHyd},
+ {id:'forget',name:'勿忘我',family:'cool',tags:['思念','忠誠'],meaning:'永恆的思念、不變的真心',leaf:0,C:{base:'#8fc6f0',light:'#d6ecff',dark:'#5a9bd6',line:'#386da0'},draw:dForget},
+ {id:'eucalyptus',name:'尤加利',family:'green',kind:'filler',tags:['新生','寧靜'],meaning:'新生、恩賜、清新安定',leaf:0,C:{base:'#a6c2ad',light:'#d0e2d3',dark:'#6f917c',line:'#47695a'},draw:dEuc},
+ {id:'gyp',name:'滿天星',family:'white',kind:'filler',tags:['純真','體貼'],meaning:'純真、守護、甘願陪伴',leaf:0,C:{base:'#ffffff',light:'#ffffff',dark:'#e9dfe5',line:'#a995a3'},draw:dGyp}
+];
+
+const dKikyo=C=>{
+  let s=ring(5,0,()=>`<path d="${pAcute(47,19)}" ${sk(C.base,C.line)}/><path d="M0,-6L0,-40" stroke="${C.dark}" stroke-width="1.8" opacity=".7" stroke-linecap="round"/><path d="${pAcute(30,9)}" transform="translate(0,-3)" fill="${C.light}" opacity=".5"/>`);
+  s+=ring(5,36,()=>`<path d="M0,0L0,-15" stroke="${C.line}" stroke-width="1.4" stroke-linecap="round"/><circle cy="-17" r="2.4" fill="#f6e08a" stroke="${C.line}" stroke-width=".8"/>`);
+  return s+`<circle r="5" ${sk(C.dark,C.line,1.2)}/>`;
+};
+const dHyac=C=>{
+  let s=`<path d="M0,44L0,-40" stroke="#5f8a52" stroke-width="5" stroke-linecap="round"/>`;
+  const r=mulberry(21);
+  for(let i=9;i>=0;i--){const y=34-i*7.8,w=17*(1-i/12);
+    for(const k of[-1.1,-.4,.4,1.1]){const x=k*w+(r()-.5)*3,col=r()>.5?C.base:C.dark;
+      s+=`<circle cx="${x.toFixed(1)}" cy="${(y+(r()-.5)*3).toFixed(1)}" r="${(5.4-i*.22).toFixed(1)}" fill="${col}" stroke="${C.line}" stroke-width="1"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="${C.light}"/>`}}
+  return s;
+};
+const dPeony=C=>{
+  let s=ring(7,0,()=>`<path d="${pFan(45,22)}" ${sk(C.base,C.line,1.4)}/>`);
+  s+=ring(6,25,()=>`<path d="${pFan(35,19)}" ${sk(C.light,C.line,1.3)}/><path d="M0,-6L0,-24" stroke="${C.dark}" stroke-width="1.4" opacity=".6" stroke-linecap="round"/>`);
+  s+=ring(5,10,()=>`<path d="${pFan(25,14)}" ${sk(C.base,C.line,1.3)}/>`);
+  s+=ring(5,0,()=>`<path d="${pFan(14,8)}" ${sk(C.dark,C.line,1.1)}/>`);
+  for(let k=0;k<9;k++){const a=k*TAU/9;s+=`<circle cx="${(Math.cos(a)*6).toFixed(1)}" cy="${(Math.sin(a)*6).toFixed(1)}" r="1.8" fill="#f2c04a"/>`}
+  return s;
+};
+const dCosmos=C=>{
+  const pet=`M0,0C-15,-8 -19,-30 -13,-42L-6,-38L0,-44L6,-38L13,-42C19,-30 15,-8 0,0Z`;
+  let s=ring(8,0,()=>`<path d="${pet}" ${sk(C.base,C.line,1.4)}/><path d="M0,-8L0,-34M-6,-10L-8,-30M6,-10L8,-30" stroke="${C.dark}" stroke-width="1.2" fill="none" opacity=".6" stroke-linecap="round"/><path d="M-4,-14C-9,-24 -8,-32 -4,-38" stroke="${C.light}" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>`);
+  return s+`<circle r="8" ${sk('#f1b93a','#b8791b',1.4)}/><circle cx="-2" cy="-2" r="3" fill="#ffe08a"/>`;
+};
+const dCalla=C=>{
+  let s=`<path d="M0,40C-30,28 -36,-6 -25,-32C-20,-42 -10,-48 -2,-48C6,-50 14,-46 24,-54C21,-40 28,-24 23,-4C19,22 10,34 0,40Z" ${sk(C.base,C.line,1.6)}/>`;
+  s+=`<path d="M-8,32C-24,14 -24,-12 -15,-30C-8,-38 2,-37 9,-31C15,-12 12,16 -8,32Z" fill="${C.dark}" opacity=".55"/>`;
+  s+=`<path d="M-14,-24C-22,-8 -20,12 -10,26" stroke="${C.light}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`;
+  s+=`<path d="M-1,28L-1,-16" stroke="#8a6a1a" stroke-width="9.5" stroke-linecap="round"/><path d="M-1,28L-1,-16" stroke="#f2c04a" stroke-width="6.5" stroke-linecap="round"/>`;
+  return s;
+};
+const dOrchid=C=>{
+  let s=`<path d="${pRound(32,15)}" ${sk(C.base,C.line)}/>`;
+  s+=[142,218].map(a=>rot(a,`<path d="${pRound(30,12)}" ${sk(C.base,C.line)}/>`)).join('');
+  s+=[-1,1].map(d=>`<ellipse cx="${d*25}" cy="-3" rx="27" ry="21" transform="rotate(${d*14} ${d*25} -3)" ${sk(C.base,C.line)}/><ellipse cx="${d*27}" cy="-7" rx="14" ry="8" transform="rotate(${d*14} ${d*27} -7)" fill="${C.dark}" opacity=".55"/>`).join('');
+  s+=`<path d="M0,-2C-9,2 -12,14 -6,22C-3,26 3,26 6,22C12,14 9,2 0,-2Z" ${sk('#c64c86','#7a1f52',1.4)}/><path d="M0,6L0,20" stroke="#f5d3e6" stroke-width="2" stroke-linecap="round"/>`;
+  return s+`<circle cy="-4" r="5" ${sk('#fff6ef','#b07a95',1.2)}/>`;
+};
+FL.push(
+ {id:'kikyo',name:'桔梗',family:'cool',tags:['忠誠','愛慕'],meaning:'永恆不變的愛、誠實',leaf:1,C:{base:'#8b6fd1',light:'#c4b3f0',dark:'#5e45a8',line:'#40307a'},draw:dKikyo},
+ {id:'hyacinth',name:'風信子',family:'pink',tags:['新生','愛慕'],meaning:'重生、喜悅、傾慕',leaf:1,C:{base:'#e58fb8',light:'#ffd0e4',dark:'#c25c8e',line:'#8c3560'},draw:dHyac},
+ {id:'peony',name:'牡丹',family:'pink',tags:['祝福','團圓'],meaning:'富貴、圓滿、幸福',leaf:1,scale:.95,C:{base:'#f4a6c0',light:'#ffdbe6',dark:'#d9729a',line:'#a0446a'},draw:dPeony},
+ {id:'cosmos',name:'波斯菊',family:'pink',tags:['純真','寧靜'],meaning:'少女的純真、和諧、永遠快樂',leaf:1,C:{base:'#f08ab4',light:'#ffc6dc',dark:'#c85a88',line:'#923a60'},draw:dCosmos},
+ {id:'calla',name:'海芋',family:'white',tags:['祝福','忠誠'],meaning:'純潔、優雅、永恆的愛',leaf:1,C:{base:'#fffdfa',light:'#ffffff',dark:'#e3dac9',line:'#a89a84'},draw:dCalla},
+ {id:'orchid',name:'蝴蝶蘭',family:'white',tags:['祝福','希望'],meaning:'幸福向你飛來、高雅',leaf:0,C:{base:'#fffafa',light:'#ffffff',dark:'#f1d3e0',line:'#b07a95'},draw:dOrchid}
+);
+const F={};FL.forEach(f=>F[f.id]=f);
+const FAMILY_LABEL={warm:'暖色',pink:'粉色',white:'白色',cool:'冷色',green:'綠色'};
+
+const thumbSvg=(id,size)=>`<svg viewBox="-58 -58 116 116" width="${size}" height="${size}" aria-hidden="true"><g filter="url(#wobS)">${F[id].draw(F[id].C)}</g></svg>`;
+
+/* ================= bouquet ================= */
+const VX=268,VY=382;
+const ZONE={x0:96,x1:440,y0:78,y1:304};
+const MAXN=9;
+const PACKS=[{t:'vase',s:0,name:'粉彩陶瓶'},{t:'vase',s:1,name:'透明玻璃瓶'},{t:'paper',s:0,name:'牛皮紙'},{t:'paper',s:1,name:'粉霧紙'}];
+const packName=p=>(PACKS.find(k=>k.t===p.t&&k.s===p.s)||PACKS[0]).name;
+const packText=p=>!p?'皆可':p.s!=null?packName(p):(p.t==='vase'?'花瓶':'包裝紙');
+const clampPos=(x,y)=>({x:Math.max(ZONE.x0,Math.min(ZONE.x1,x)),y:Math.max(ZONE.y0,Math.min(ZONE.y1,y))});
+function autoPos(items){
+  let best={x:VX,y:190},bd=-1e9;
+  for(let y=ZONE.y0+16;y<=ZONE.y1-10;y+=24)for(let x=ZONE.x0+24;x<=ZONE.x1-24;x+=24){
+    let m=1e9;for(const it of items)m=Math.min(m,Math.hypot(it.x-x,it.y-y));
+    const sc=Math.min(m,84)-Math.hypot(x-VX,(y-190)*1.2)*.08;
+    if(sc>bd){bd=sc;best={x,y}}}
+  return best;
+}
+const leafSvg=(x,y,ang,len)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang})"><path d="M0,0C${len*.3},${-len*.36} ${len*.82},${-len*.32} ${len},0C${len*.82},${len*.32} ${len*.3},${len*.36} 0,0Z" fill="#4f7d45" stroke="#2a4527" stroke-width="1.5" stroke-linejoin="round"/><path d="M2,0C${len*.4},${-len*.1} ${len*.7},${-len*.1} ${len*.95},0Z" fill="#86b46a" opacity=".55"/><path d="M2,0L${len*.9},0" stroke="#2a4527" stroke-width="1" opacity=".7"/></g>`;
+
+function container(pk){
+  const k=pk.t+pk.s;
+  if(k==='vase0')return{mouth:30,by:VY+6,lt:[.42,.64],
+    back:`<ellipse cx="${VX}" cy="${VY}" rx="38" ry="9" fill="#7c4a58" stroke="#5a2f3f" stroke-width="1.6"/>`,
+    front:`<path d="M${VX-38},${VY}C${VX-56},${VY+34} ${VX-70},${VY+72} ${VX-57},${VY+118}Q${VX-52},${VY+150} ${VX},${VY+153}Q${VX+52},${VY+150} ${VX+57},${VY+118}C${VX+70},${VY+72} ${VX+56},${VY+34} ${VX+38},${VY}A38,9 0 0 1 ${VX-38},${VY}Z" fill="#f4cfc0" stroke="#8a4658" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M${VX+26},${VY+12}C${VX+48},${VY+46} ${VX+56},${VY+82} ${VX+48},${VY+120}Q${VX+44},${VY+142} ${VX+20},${VY+148}Q${VX+52},${VY+136} ${VX+54},${VY+116}C${VX+62},${VY+76} ${VX+52},${VY+38} ${VX+32},${VY+12}Z" fill="#d9979f" opacity=".55"/>
+<path d="M${VX-34},${VY+18}C${VX-48},${VY+52} ${VX-52},${VY+82} ${VX-46},${VY+112}" fill="none" stroke="#fff6f0" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M${VX-60},${VY+72}C${VX-26},${VY+86} ${VX+16},${VY+86} ${VX+50},${VY+72}" fill="none" stroke="#9c2d4d" stroke-width="5" stroke-linecap="round"/>
+<path d="M${VX-52},${VY+90}C${VX-20},${VY+102} ${VX+16},${VY+102} ${VX+42},${VY+90}" fill="none" stroke="#9c2d4d" stroke-width="1.6" stroke-linecap="round"/>`};
+  if(k==='vase1')return{mouth:26,by:VY+120,lt:[.7,.84],
+    back:`<ellipse cx="${VX}" cy="${VY}" rx="27" ry="7" fill="rgba(190,226,236,.3)" stroke="#5f93a3" stroke-width="1.8"/>`,
+    front:`<path d="M${VX-27},${VY}C${VX-30},${VY+40} ${VX-34},${VY+70} ${VX-52},${VY+100}Q${VX-62},${VY+126} ${VX-40},${VY+148}Q${VX},${VY+158} ${VX+40},${VY+148}Q${VX+62},${VY+126} ${VX+52},${VY+100}C${VX+34},${VY+70} ${VX+30},${VY+40} ${VX+27},${VY}A27,7 0 0 1 ${VX-27},${VY}Z" fill="rgba(196,230,240,.36)" stroke="#5f93a3" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M${VX-33},${VY+64}Q${VX},${VY+74} ${VX+33},${VY+64}C${VX+44},${VY+84} ${VX+54},${VY+102} ${VX+52},${VY+112}Q${VX+58},${VY+130} ${VX+40},${VY+148}Q${VX},${VY+158} ${VX-40},${VY+148}Q${VX-58},${VY+130} ${VX-52},${VY+112}C${VX-54},${VY+102} ${VX-44},${VY+84} ${VX-33},${VY+64}Z" fill="rgba(120,190,215,.4)"/>
+<path d="M${VX-20},${VY+14}C${VX-24},${VY+50} ${VX-40},${VY+84} ${VX-44},${VY+118}" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity=".75"/>
+<path d="M${VX+22},${VY+84}C${VX+36},${VY+104} ${VX+40},${VY+120} ${VX+30},${VY+138}" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".5"/>`};
+  const A=pk.s===0,inner=A?'#efdcbc':'#fff1ee',outer=A?'#d6b085':'#f2bfcb',line=A?'#8a6238':'#a8546a';
+  const back=`<path d="M${VX-86},300C${VX-80},338 ${VX-46},470 ${VX-16},536L${VX+16},536C${VX+46},470 ${VX+80},338 ${VX+86},300Q${VX+44},320 ${VX},314Q${VX-44},320 ${VX-86},300Z" fill="${inner}" stroke="${line}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M${VX-66},314C${VX-50},352 ${VX-34},400 ${VX-26},440" fill="none" stroke="${line}" stroke-width="1.4" opacity=".4"/>`;
+  let front=`<path d="M${VX-72},340C${VX-66},402 ${VX-40},480 ${VX-14},534Q${VX},542 ${VX+14},534C${VX+40},480 ${VX+66},402 ${VX+72},340Q${VX+36},372 ${VX},352Q${VX-36},372 ${VX-72},340Z" fill="${outer}" stroke="${line}" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M${VX+44},368C${VX+38},420 ${VX+26},480 ${VX+14},530Q${VX+32},470 ${VX+48},378Z" fill="${line}" opacity=".16"/>
+<path d="M${VX-46},374L${VX-16},522M${VX+8},362L${VX+4},524" fill="none" stroke="${line}" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>`;
+  const bow=(a)=>`<g transform="translate(${VX} 446) scale(.72) translate(${-VX} -446)">${a}</g>`;
+  if(A){front+=`<path d="M${VX-38},436Q${VX},452 ${VX+38},436" fill="none" stroke="#6b4628" stroke-width="4.5" stroke-linecap="round"/>`+bow(`<path d="M${VX},446C${VX-22},424 ${VX-34},444 ${VX-18},452C${VX-8},456 ${VX-2},450 ${VX},446ZM${VX},446C${VX+22},424 ${VX+34},444 ${VX+18},452C${VX+8},456 ${VX+2},450 ${VX},446Z" fill="#8a5a36" stroke="#4a2e18" stroke-width="1.4"/><path d="M${VX},448L${VX-10},474M${VX},448L${VX+10},472" stroke="#6b4628" stroke-width="3" stroke-linecap="round" fill="none"/>`)}
+  else{
+    front+=[[-30,380],[28,372],[-12,410],[26,424],[-24,448],[8,462],[-14,492],[14,496],[0,516]].map(d=>`<circle cx="${VX+d[0]}" cy="${d[1]}" r="2.6" fill="#fff" opacity=".6"/>`).join('');
+    front+=`<path d="M${VX-38},436Q${VX},454 ${VX+38},436" fill="none" stroke="#b8355a" stroke-width="8" stroke-linecap="round"/>`+bow(`<path d="M${VX},446C${VX-30},418 ${VX-48},444 ${VX-28},456C${VX-14},462 ${VX-3},454 ${VX},446ZM${VX},446C${VX+30},418 ${VX+48},444 ${VX+28},456C${VX+14},462 ${VX+3},454 ${VX},446Z" fill="#d0486c" stroke="#6f1a30" stroke-width="1.5"/><path d="M${VX-3},450L${VX-16},484L${VX-6},480L${VX-2},490ZM${VX+3},450L${VX+16},484L${VX+6},480L${VX+2},490Z" fill="#b8355a" stroke="#6f1a30" stroke-width="1.2"/><circle cx="${VX}" cy="447" r="6" fill="#b8355a" stroke="#6f1a30" stroke-width="1.4"/>`);
+  }
+  return{mouth:30,by:434,lt:[.6,.78],back,front};
+}
+function stemGeom(it,L){
+  let bx=VX+(it.x-VX)*.14;bx=Math.max(VX-L.mouth+6,Math.min(VX+L.mouth-6,bx));
+  const by=L.by,cx=bx+(it.x-bx)*.12,cy=by+(it.y-by)*.55;
+  return{bx,by,cx,cy,x:it.x,y:it.y};
+}
+const qpt=(p,t)=>{const u=1-t;return[u*u*p.bx+2*u*t*p.cx+t*t*p.x,u*u*p.by+2*u*t*p.cy+t*t*p.y]};
+
+function bouquetLayer(items,pk,opt){
+  opt=opt||{};pk=pk||PACKS[0];
+  const L=container(pk);
+  const ord=items.map((it,i)=>({it,i})).sort((a,b)=>a.it.y-b.it.y||a.i-b.i);
+  let out='';
+  if(opt.zone)out+=`<g class="zone"><rect x="${ZONE.x0-24}" y="${ZONE.y0-34}" width="${ZONE.x1-ZONE.x0+48}" height="${ZONE.y1-ZONE.y0+60}" rx="30"/><text x="${VX}" y="${(ZONE.y0+ZONE.y1)/2}" text-anchor="middle">把花拖到這裡</text></g>`;
+  out+=`<g filter="url(#soft)" opacity=".3"><ellipse cx="290" cy="540" rx="96" ry="11" fill="#7a5a87"/>${ord.map(o=>`<circle cx="${o.it.x+24}" cy="${o.it.y+18}" r="46" fill="#7a5a87"/>`).join('')}</g>`;
+  out+=`<g filter="url(#wob)">${L.back}</g>`;
+  let st='';
+  for(const o of ord){const f=F[o.it.id],g=stemGeom(o.it,L);
+    st+=`<path d="M${g.bx},${g.by}Q${g.cx},${g.cy} ${g.x},${g.y}" fill="none" stroke="#2a4527" stroke-width="6.4" stroke-linecap="round"/><path d="M${g.bx},${g.by}Q${g.cx},${g.cy} ${g.x},${g.y}" fill="none" stroke="#5f8f4c" stroke-width="3.8" stroke-linecap="round"/><path d="M${g.bx-1},${g.by}Q${g.cx-1},${g.cy} ${g.x-1},${g.y}" fill="none" stroke="#a5ca84" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>`;
+    if(f.leaf)L.lt.forEach((t,k)=>{const p=qpt(g,t),right=(o.i+k)%2===0;st+=leafSvg(p[0],p[1],right?-38:-142,36-k*6)});
+    if(f.thorn)[.3,.5,.7].forEach((t,k)=>{const p=qpt(g,t),sd=k%2?1:-1;st+=`<path d="M${p[0].toFixed(1)},${p[1].toFixed(1)}l${sd*7},-4l${-sd},5z" fill="#2a4527"/>`});
+  }
+  out+=`<g filter="url(#wob)">${st}</g><g filter="url(#wob)">${L.front}</g>`;
+  let hd='';
+  for(const o of ord){const f=F[o.it.id],s=o.it;
+    hd+=`<g class="head" data-i="${o.i}" transform="translate(${s.x} ${s.y}) rotate(${((s.x-VX)*.06).toFixed(1)})"><g class="${opt.pop===o.i?'popin':''}"><circle r="46" fill="transparent"/><g transform="scale(${f.scale||1})">${f.draw(f.C)}</g></g></g>`}
+  return out+`<g filter="url(#wob)">${hd}</g>`;
+}
+const WORK_BG=`<g opacity=".55">
+<path d="M14,552V478H40V430H66V486H92V448H116V552ZM426,552V462H452V410H478V474H504V436H530V552Z" fill="#aebac3" opacity=".35"/>
+<g fill="none" stroke="#98a5af" stroke-width="2" stroke-linecap="round" transform="translate(66 318) rotate(-10)"><path d="M0,0C-16,-8 -20,-26 -8,-36C4,-46 22,-38 20,-22C18,-8 8,-2 0,0Z"/><path d="M-10,-22C-2,-30 8,-30 14,-22"/><path d="M0,0C4,34 -2,70 6,124"/><path d="M4,70C-16,60 -24,70 -30,84"/></g>
+<g fill="none" stroke="#98a5af" stroke-width="2" stroke-linecap="round" transform="translate(470 332) rotate(8)"><path d="M0,0C-8,-6 -10,-18 -2,-24C6,-28 14,-22 12,-12C10,-4 4,-2 0,0Z"/><path d="M0,0C-2,30 4,60 -2,110"/></g>
+<text x="522" y="540" text-anchor="end" font-family="Caveat,cursive" font-size="26" fill="#98a5af" stroke="none">hana</text></g>`;
+
+/* ================= avatars ================= */
+function avatar(a,mood,crop){
+  mood=mood||'neutral';
+  const ink='#4a2c3a',hair=a.hair,skin=a.skin;let back='',front='';
+  const fringeShort=`<path d="M44,76C40,32 70,20 84,22C110,22 126,40 120,76C112,56 98,46 82,46C64,46 52,58 44,76Z" fill="${hair}"/>`;
+  const fringeBob=`<path d="M44,78C46,40 70,28 84,30C108,32 122,48 120,78C104,56 62,56 44,78Z" fill="${hair}"/>`;
+  switch(a.style){
+    case 'long':back=`<path d="M30,92C24,40 58,12 82,12C108,12 138,40 132,92C130,128 140,150 128,176L36,176C24,150 34,126 30,92Z" fill="${hair}"/>`;front=`<path d="M44,80C44,42 68,28 84,30C106,32 122,48 120,80C110,62 94,52 80,54C66,56 54,66 44,80Z" fill="${hair}"/>`;break;
+    case 'bob':back=`<path d="M30,92C24,40 58,12 82,12C108,12 138,40 132,92C132,112 138,120 128,132L36,132C26,120 32,112 30,92Z" fill="${hair}"/>`;front=fringeBob;break;
+    case 'short':front=fringeShort;break;
+    case 'bun':back=`<circle cx="82" cy="14" r="17" fill="${hair}"/>`;front=fringeShort;break;
+    case 'pig':back=`<circle cx="24" cy="88" r="15" fill="${hair}"/><circle cx="140" cy="88" r="15" fill="${hair}"/>`;front=fringeBob;break;
+  }
+  const body=`<path d="M18,192C20,152 50,142 82,142C114,142 144,152 146,192Z" fill="${a.outfit}"/><path d="M66,143C72,156 92,156 98,143" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/>`;
+  const neck=`<path d="M70,116L70,146C70,154 94,154 94,146L94,116Z" fill="${skin}"/><path d="M70,134C78,143 88,143 94,134L94,146C94,154 70,154 70,146Z" fill="#7a5a87" opacity=".15"/>`;
+  const face=`<ellipse cx="46" cy="88" rx="5" ry="8" fill="${skin}"/><ellipse cx="118" cy="88" rx="5" ry="8" fill="${skin}"/><ellipse cx="82" cy="84" rx="36" ry="41" fill="${skin}"/><path d="M112,54C126,76 122,106 100,124C114,104 118,80 112,54Z" fill="#7a5a87" opacity=".16"/><ellipse cx="58" cy="98" rx="8" ry="5" fill="#f08a96" opacity=".38"/><ellipse cx="106" cy="98" rx="8" ry="5" fill="#f08a96" opacity=".38"/>`;
+  let eyes='',brows='',mouth='';
+  const bw=a.hair==='#d8d2d6'?'#9a9096':hair;
+  if(mood==='happy'){
+    eyes=`<path d="M57,89Q66,78 75,89M89,89Q98,78 107,89" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+    brows=`<path d="M56,72Q66,66 76,70M88,70Q98,66 108,72" fill="none" stroke="${bw}" stroke-width="3.2" stroke-linecap="round"/>`;
+    mouth=`<path d="M70,104Q82,122 94,104Z" fill="#a8333f" stroke="#7a1f2e" stroke-width="1.5" stroke-linejoin="round"/><path d="M75,111Q82,117 89,111" fill="#f08a96"/>`;
+  }else{
+    eyes=[66,98].map(x=>`<ellipse cx="${x}" cy="86" rx="9" ry="8" fill="#fff" stroke="${ink}" stroke-width="1.4"/><circle cx="${x}" cy="87" r="5.6" fill="${a.eye}"/><circle cx="${x}" cy="87" r="2.6" fill="#2a1822"/><circle cx="${x-2}" cy="84.5" r="1.8" fill="#fff"/><path d="M${x-10},82Q${x},74 ${x+10},82" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`).join('');
+    brows=mood==='sad'
+      ?`<path d="M56,72Q66,72 76,66M88,66Q98,72 108,72" fill="none" stroke="${bw}" stroke-width="3.2" stroke-linecap="round"/>`
+      :`<path d="M56,73Q66,66 76,71M88,71Q98,66 108,73" fill="none" stroke="${bw}" stroke-width="3.2" stroke-linecap="round"/>`;
+    mouth=mood==='sad'
+      ?`<path d="M72,109Q82,102 92,109" fill="none" stroke="#b3485a" stroke-width="3" stroke-linecap="round"/>`
+      :`<path d="M72,105Q82,113 92,105" fill="none" stroke="#c4506a" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  const nose=`<path d="M82,94Q79,100 84,101" fill="none" stroke="#b07a6a" stroke-width="1.8" stroke-linecap="round"/>`;
+  const glasses=a.glasses?`<g fill="none" stroke="${ink}" stroke-width="1.8"><circle cx="66" cy="86" r="12"/><circle cx="98" cy="86" r="12"/><path d="M78,86h8"/></g>`:'';
+  return `<svg viewBox="${crop||'0 0 164 190'}" aria-hidden="true"><g filter="url(#wobS)">${back}${body}${neck}${face}${eyes}${brows}${nose}${mouth}${glasses}${front}</g></svg>`;
+}
+
+/* ================= customers ================= */
+const CU=[
+{id:'lin',tier:1,name:'小琳',sub:'大學二年級・想告白',nick:'@lin_0314',look:{skin:'#f7d6c4',hair:'#6b4331',style:'long',eye:'#6a8f6b',outfit:'#c24a5c'},
+ line:'那個…我想送花給一位學長。喜歡他很久了，但不敢太直接，想要害羞、乾乾淨淨的感覺。',
+ need:['愛慕','純真'],avoid:['熱戀'],pref:{label:'粉嫩色系',allow:['pink','white']},stems:[3,5],
+ rv:{great:'老闆好會挑花！整束都是我想說卻說不出口的話，學長收下的時候耳朵都紅了。',good:'整體很好看，粉粉的很適合告白，心意有傳達到。',meh:'花很漂亮，但跟我想表達的好像有一點距離。',bad:'有點失望，我的心意好像沒有被聽懂。'}},
+{id:'pei',tier:1,name:'阿佩',sub:'上班族・明天是媽媽生日',nick:'@pei.daily',look:{skin:'#f3cdb8',hair:'#3a2a2e',style:'bob',eye:'#5a3b30',outfit:'#7c9ec4'},
+ line:'明天是我媽生日，她一個人把我們拉拔長大。我想跟她說謝謝，可是我不太會講。',
+ need:['感恩','體貼'],avoid:[],pref:{label:'溫柔的暖粉色',allow:['pink','warm']},stems:[4,6],
+ rv:{great:'我媽拿到花的時候哭了，一直說太漂亮了。你們根本幫我把想說的話都說完了。',good:'很溫柔的一束花，媽媽很喜歡，謝謝老闆。',meh:'媽媽說好看，但我總覺得還可以更有心意一點。',bad:'花本身不錯，只是不太像我想送給媽媽的感覺。'}},
+{id:'mi',tier:1,name:'小米',sub:'咖啡店老闆的朋友・開幕賀禮',nick:'@mimi_eats',look:{skin:'#f1c9ac',hair:'#a3452f',style:'short',eye:'#4f6f8f',outfit:'#f28a4a'},
+ line:'朋友的咖啡店明天開幕！我想送一束看了就有精神的花，祝他生意興隆。',
+ need:['祝福','希望'],avoid:[],pref:{label:'明亮暖色',allow:['warm']},stems:[4,6],
+ rv:{great:'開幕那天整個店都被這束花點亮了！朋友一直問在哪買的，我當然推薦你們。',good:'很有精神的一束，擺在櫃台超搶眼。',meh:'還不錯，但少了一點讓人眼睛一亮的祝福感。',bad:'有點可惜，跟開幕的氣氛不太搭。'}},
+{id:'dou',tier:1,name:'小豆',sub:'小學三年級・送給導師',nick:'@xiaodou_mom',look:{skin:'#f6d3bd',hair:'#3a2a2e',style:'pig',eye:'#5a3b30',outfit:'#f4b4c8'},
+ line:'老師～我想送花給我的導師！她說我是她最乖的學生！我要謝謝她教我寫字。',
+ need:['感恩','純真'],avoid:[],pref:null,stems:[3,5],
+ rv:{great:'（家長代發）女兒捧著花一路笑回家，說老師超開心。謝謝店員姊姊的耐心！',good:'（家長代發）孩子很滿意，花看起來也很乾淨可愛。',meh:'（家長代發）孩子說還可以，但好像沒有想像中那麼特別。',bad:'（家長代發）孩子有點失望，說跟她想的不一樣。'}},
+{id:'zhe',tier:2,name:'阿哲',sub:'工程師・交往三週年',nick:'@zhe_codes',look:{skin:'#efc3a4',hair:'#2f2327',style:'short',eye:'#3e2a22',outfit:'#4a5f7a',glasses:true},
+ line:'今天是我和女朋友交往三週年。我想要一束有力量的花，讓她知道我是認真的，會一直在她身邊。',
+ need:['熱戀','忠誠'],avoid:[],pref:{label:'熱情暖色',allow:['warm']},stems:[5,7],
+ rv:{great:'她看到花的瞬間就知道了，晚餐整場都在笑。紅色跟黃色搭在一起超有力量！',good:'很有氣勢的一束，她很開心，謝謝。',meh:'還行，但感覺少了一點熱度，我要的是更直接的心意。',bad:'沒有我想的那種分量，下次得多研究一下花語。'}},
+{id:'nai',tier:2,name:'林奶奶',sub:'退休教師・老伴的忌日',nick:'@lin_nainai',look:{skin:'#efcfba',hair:'#d8d2d6',style:'bun',eye:'#5a4a40',outfit:'#8a6b9a',glasses:true},
+ line:'今天是老伴的忌日。他生前喜歡安靜的花，我想要一束能讓我跟他說說話的。',
+ need:['思念','寧靜'],avoid:['熱戀'],pref:{label:'安靜的冷色與白',allow:['cool','white']},stems:[3,5],
+ rv:{great:'插在他的相片旁邊，整個客廳都安靜下來了。謝謝你，我覺得他有聽到。',good:'很安靜、很溫柔，我很喜歡。',meh:'花是漂亮的，只是少了一點想念的味道。',bad:'今天這束花讓我有點難過，不是我想放給他的樣子。'}},
+{id:'wang',tier:2,name:'王大哥',sub:'公司同事・去探病',nick:'@wang_bro',look:{skin:'#e8bd9c',hair:'#4a3a36',style:'short',eye:'#3e2a22',outfit:'#6f8f78'},
+ line:'同事住院了，我要去探病。花不要太濃烈，讓他能安心休息，最好還能有一點好起來的希望。',
+ need:['寧靜','希望'],avoid:['熱戀'],pref:null,stems:[3,5],
+ rv:{great:'病房裡護理師都說好看，同事說看到花心情變好很多，早點出院有望！',good:'氣氛剛剛好，不會太重，同事很喜歡。',meh:'還可以，不過總覺得少了一點「會好起來」的感覺。',bad:'有些花放病房不太適合，下次我會多問清楚。'}},
+{id:'ai',tier:2,name:'艾莉',sub:'設計師・老朋友回國',nick:'@ellie_draws',look:{skin:'#f5d2be',hair:'#e0b878',style:'long',eye:'#7a8fb0',outfit:'#a5b8d8'},
+ line:'我的老朋友從國外回來了！十年沒見，想告訴她我一直都記得她，也想要有「終於又在一起」的感覺。',
+ need:['團圓','思念'],avoid:[],pref:{label:'藍紫的清新色',allow:['cool','white','pink']},stems:[4,6],
+ rv:{great:'她抱著花又哭又笑，說這就是我們的顏色。十年的想念全放進去了！',good:'很有重逢的氛圍，朋友很感動。',meh:'好看，但是「想念」的部分我覺得還能更明確一點。',bad:'跟我想表達的方向有點不同，有點可惜。'}},
+{id:'kai',tier:2,name:'Kai',sub:'自由工作者・剛搬家',nick:'@kai.moves',look:{skin:'#e9bf9f',hair:'#3a2a2e',style:'short',eye:'#4a5f4a',outfit:'#7a9a8a'},
+ line:'我剛搬進新家，空蕩蕩的。想要一束能讓房間活起來、但不會太吵的花。',
+ need:['新生','寧靜','希望'],avoid:['熱戀'],pref:{label:'清爽的白與冷色',allow:['white','cool']},stems:[3,5],
+ rv:{great:'放在窗邊的那一刻，這裡真的變成家了。清爽又有精神，太喜歡了！',good:'整體很舒服，房間一下子有生氣了。',meh:'花很好看，但「重新開始」的感覺不太夠。',bad:'跟我的新家氣氛有點不搭，可惜了。'}},
+{id:'ya',tier:3,name:'雅婷',sub:'準新娘・預約手捧花',nick:'@yating_wed',look:{skin:'#f8dccb',hair:'#5a3a2e',style:'long',eye:'#6a8f8f',outfit:'#f7e8ee'},
+ line:'下個月就要結婚了，想先看看手捧花的感覺。要柔和、乾淨，裝滿大家的祝福，還要有一點甜甜的幸福感。',
+ need:['祝福','純真','愛慕'],avoid:[],pref:{label:'純白與粉嫩',allow:['white','pink']},stems:[5,7],
+ rv:{great:'就是我夢想中的樣子！柔柔的、甜甜的，婚禮就決定找你們了！',good:'非常漂亮，幾乎跟我想像的一樣，只差一點點。',meh:'有點不確定這束能不能當手捧花，感覺還少了什麼。',bad:'跟我心目中的婚禮花有落差，我需要再想想。'}},
+{id:'zhang',tier:3,name:'張同學',sub:'大四・畢業典禮',nick:'@zhang_grad',look:{skin:'#f0c8aa',hair:'#2f2327',style:'short',eye:'#3e2a22',outfit:'#2f3f66'},
+ line:'今天畢業典禮！我想送花給陪了我四年的指導老師，謝謝他，也祝他一切順利，還要有一點「未來會更好」的感覺。',
+ need:['感恩','祝福','希望'],avoid:[],pref:{label:'明亮的暖色',allow:['warm','pink']},stems:[4,6],
+ rv:{great:'老師收到花笑得超開心，還拿去跟其他老師炫耀。畢業禮物就是這束了！',good:'很好看，老師很喜歡，謝謝。',meh:'還不錯，但沒有想像中那麼有「謝謝」的力量。',bad:'有點沒說到我想說的話，可惜。'}},
+{id:'boss',tier:3,name:'林老闆娘',sub:'麵店老闆娘・團圓飯',nick:'@noodle_lin',look:{skin:'#ecc5a8',hair:'#4a3430',style:'bun',eye:'#4a3a30',outfit:'#d8664f'},
+ line:'今晚全家吃團圓飯，孩子們都從外地回來了。想要一束熱鬧又溫暖的花，擺在餐桌中間。',
+ need:['團圓','體貼','感恩'],avoid:[],pref:{label:'溫暖的暖粉色',allow:['warm','pink']},stems:[5,7],
+ rv:{great:'整桌人都在誇花！孫子還說要幫它拍照。有團圓的感覺，謝謝你！',good:'擺在餐桌中間剛剛好，很溫暖。',meh:'花是好看的，但團圓那種熱鬧感還差一點。',bad:'跟桌上的氣氛不太搭，下次再試試看。'}},
+{id:'min',tier:3,name:'小敏',sub:'護理師・連上三個夜班',nick:'@nurse_min',look:{skin:'#f1cdb6',hair:'#3a2a2e',style:'bob',eye:'#5a4a40',outfit:'#8fc2c8'},
+ line:'連上三個夜班…想買一束給自己。安靜一點，有一點希望，也想好好重新開始。',
+ need:['寧靜','希望','新生'],avoid:['熱戀'],pref:{label:'安靜的冷色與白',allow:['cool','white']},stems:[4,6],
+ rv:{great:'回到家看到這束花，整個人都放鬆了。謝謝你記得照顧照顧人的人。',good:'很舒服的一束，今天可以好好睡一覺了。',meh:'還行，只是希望能多一點「重新開始」的力氣。',bad:'今天想要被安慰，可惜這束沒有做到。'}},
+{id:'hao',tier:3,name:'阿豪',sub:'上班族・吵架後道歉',nick:'@hao_sorry',look:{skin:'#e9bd9c',hair:'#2f2327',style:'short',eye:'#3e2a22',outfit:'#7a6f9a'},
+ line:'我跟她吵架了…想道歉，但也想讓她知道，我還是一直在她身邊。不要太張揚，要溫柔一點。',
+ need:['忠誠','體貼','愛慕'],avoid:['熱戀'],pref:{label:'溫柔的粉與白',allow:['pink','white']},stems:[4,6],
+ rv:{great:'她收下花以後，終於肯跟我好好說話了。花語真的有用，謝謝老闆。',good:'溫柔又不誇張，她的表情軟下來了。',meh:'她說花很美，但還要再給我一點時間…應該是我沒表達清楚。',bad:'花搭起來好像把我的意思說反了，慘。'}}
+];
+const PK={lin:{t:'paper',s:1},pei:{t:'paper',s:0},mi:{t:'paper',s:0},dou:{t:'paper'},zhe:{t:'paper',s:0},nai:{t:'vase',s:1},wang:{t:'vase'},ai:{t:'paper',s:1},kai:{t:'vase',s:1},ya:{t:'paper',s:1},zhang:{t:'paper',s:0},boss:{t:'vase',s:0},min:{t:'vase',s:1},hao:{t:'paper',s:1}};
+const CUS={};CU.forEach(c=>{c.pack=PK[c.id]||null;CUS[c.id]=c});
+
+/* ================= game state ================= */
+const KEY='hana-goyomi-v3';
+const clockStr=()=>{const m=(40+S.served*35)%720+540;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COINS=[0,20,40,70,100,150];
+const S={player:'',served:0,coins:0,reviews:[],hints:true,recent:[],items:[],stash:[],mode:'work',pack:{t:'vase',s:0},cur:null,unread:0,pop:-1,locked:false,online:true,works:[],tab:'all',draft:null,lastRec:null};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({player:S.player,served:S.served,coins:S.coins,reviews:S.reviews,hints:S.hints,recent:S.recent}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){Object.assign(S,{player:d.player||'',served:d.served||0,coins:d.coins||0,reviews:d.reviews||[],hints:d.hints!==false,recent:d.recent||[]});return S.served>0}}catch(e){}return false}
+
+const rand=(a)=>a[Math.floor(Math.random()*a.length)];
+function pickCustomer(){
+  const maxTier=S.served<3?1:S.served<8?2:3;
+  let pool=CU.filter(c=>c.tier<=maxTier&&!S.recent.includes(c.id));
+  if(!pool.length)pool=CU.filter(c=>c.tier<=maxTier);
+  const c=rand(pool);S.recent=S.recent.concat(c.id).slice(-6);return c;
+}
+
+/* ================= evaluation ================= */
+function evaluate(c,items,pack){
+  const fl=items.map(i=>F[i.id]);
+  const have=new Set(fl.flatMap(f=>f.tags));
+  const missing=c.need.filter(t=>!have.has(t));
+  const avoidHit=[...new Set(fl.filter(f=>f.tags.some(t=>c.avoid.includes(t))).map(f=>f.name))];
+  const avoidN=fl.filter(f=>f.tags.some(t=>c.avoid.includes(t))).length;
+  const cover=(c.need.length-missing.length)/c.need.length;
+  const relevant=fl.filter(f=>f.kind==='filler'||f.tags.some(t=>c.need.includes(t))).length;
+  const focus=fl.length?relevant/fl.length:0;
+  const meaning=Math.max(0,cover*.86+focus*.14-Math.min(.5,avoidN*.22));
+  const chroma=fl.filter(f=>f.family!=='white'&&f.family!=='green');
+  let color;
+  if(c.pref){color=chroma.length?chroma.filter(f=>c.pref.allow.includes(f.family)).length/chroma.length:.7}
+  else{const fam=new Set(chroma.map(f=>f.family));color=fam.size<=1?1:fam.size===2?.78:.45}
+  const n=fl.length,[mn,mx]=c.stems,diff=n<mn?mn-n:n>mx?n-mx:0;
+  const stemsOk=Math.max(0,1-.3*diff);
+  const filler=fl.some(f=>f.kind==='filler')?1:0;
+  const kinds=new Set(items.map(i=>i.id)).size;
+  const variety=kinds>=3?1:kinds===2?.6:.2;
+  let L=0,R=0;items.forEach(it=>{if(it.x<VX-18)L++;else if(it.x>VX+18)R++});
+  const balance=Math.abs(L-R)<=1?1:Math.abs(L-R)===2?.5:.2;
+  let close=0;for(let a=0;a<items.length;a++)for(let b=a+1;b<items.length;b++)if(Math.hypot(items[a].x-items[b].x,items[a].y-items[b].y)<30)close++;
+  const spacing=close===0?1:close===1?.6:.25;
+  const comp=stemsOk*.35+filler*.15+variety*.15+balance*.15+spacing*.2;
+  const pp=c.pack;let packS=1,packMiss='';
+  if(pp){
+    if(pack.t!==pp.t){packS=.25;packMiss=packText(pp)}
+    else if(pp.s!=null&&pack.s!==pp.s){packS=.7;packMiss=packText(pp)}
+  }
+  const score=Math.round(meaning*40+color*20+comp*25+packS*15);
+  const stars=score>=88?5:score>=72?4:score>=55?3:score>=38?2:1;
+  const tags=[];
+  if(meaning>=.95)tags.push('花語很到位');else if(cover>=.5)tags.push('花語有說到');
+  if(avoidHit.length)tags.push('有點踩雷');
+  if(packS>=1&&pp)tags.push('包裝剛好');else if(packMiss)tags.push('包裝不太對');
+  if(color>=.9)tags.push('配色好看');else if(color<.55)tags.push('配色有點雜');
+  if(comp>=.88)tags.push('包得很用心');else if(diff>0&&n<mn)tags.push('有點單薄');else if(diff>0)tags.push('有點太滿');
+  return{score,stars,parts:{meaning,color,comp,pack:packS},missing,avoidHit,packMiss,crowd:close>0,stemNote:diff===0?'':n<mn?'few':'many',colorLow:color<.6,tags:tags.slice(0,3),n};
+}
+function reviewText(c,r){
+  const k=r.stars>=5?'great':r.stars===4?'good':r.stars===3?'meh':'bad';
+  const s=c.rv[k],ex=[];
+  if(r.stars<5){
+    if(r.missing.length)ex.push(`如果能有一點「${r.missing[0]}」的意思就更好了。`);
+    if(r.avoidHit.length)ex.push(`裡面的${r.avoidHit[0]}放進來有點不適合這次的場合。`);
+    if(r.packMiss)ex.push(`包裝如果是${r.packMiss}就更適合了。`);
+    if(r.stemNote==='few')ex.push('花束有點單薄。');
+    if(r.stemNote==='many')ex.push('花有點多，看起來擠。');
+    if(r.crowd)ex.push('有幾朵花擠在一起，看不太清楚。');
+    if(r.colorLow)ex.push('顏色搭起來跟我想的不太一樣。');
+  }
+  return s+(ex.length?' '+ex.slice(0,r.stars===4?1:2).join(''):'');
+}
+const REACT={5:['就是這個！你怎麼這麼懂我？','太棒了，這就是我想說的話！'],4:['好漂亮，謝謝你！','很喜歡，我相信對方也會喜歡的。'],3:['嗯…還不錯，謝謝。','好看是好看，只是…'],2:['呃…我再想想怎麼說吧。','跟我想的有點不一樣…'],1:['這跟我想的…不太一樣。','抱歉，我可能沒說清楚。']};
+
+/* ================= rendering ================= */
+const stars=n=>`<span class="st">${'★'.repeat(n)}<span class="off">${'★'.repeat(5-n)}</span></span>`;
+const bigStars=n=>`${'★'.repeat(n)}<span class="off">${'★'.repeat(5-n)}</span>`;
+const pct=x=>Math.round(x*100);
+
+function renderWork(){
+  const w=$('#work');
+  w.classList.toggle('empty',!S.items.length);
+  w.innerHTML=WORK_BG+bouquetLayer(S.items,S.pack,{zone:true,pop:S.pop});
+  S.pop=-1;
+  const c=S.cur,n=S.items.length,prac=S.mode==='practice';
+  $('#stemCount').innerHTML=prac?`已插 <b>${n}</b> 枝（最多 ${MAXN} 枝，練習不計分）`:(c?`已插 <b>${n}</b> 枝（這位顧客想要 ${c.stems[0]}–${c.stems[1]} 枝，最多 ${MAXN} 枝）`:'');
+  $('#submitBtn').hidden=prac;
+  $('#submitBtn').disabled=n<2||S.locked;
+  $('#clearBtn').disabled=n<1||S.locked;
+  $('#upBtn').disabled=n<2||S.locked;
+  document.querySelectorAll('#packbar button').forEach(b=>{const k=PACKS[+b.dataset.p];b.setAttribute('aria-pressed',String(k.t===S.pack.t&&k.s===S.pack.s))});
+}
+function renderCustomer(){
+  const c=S.cur;
+  $('#clock').textContent=clockStr();
+  if(S.mode==='practice'){
+    $('#portrait').innerHTML=`<svg viewBox="-58 -58 116 116" style="padding:12px" aria-hidden="true"><g filter="url(#wobS)">${dRose(F.rose_pink.C)}</g></svg>`;
+    $('#cName').textContent='插花練習模式';
+    $('#cSub').textContent='不計分，也不會有評價';
+    $('#cLine').textContent='「沒有顧客的時候，自由試試各種花語和包裝的搭配吧。滿意的作品可以上傳到手機的「作品欣賞」。」';
+    $('#noteBox').hidden=true;
+    return;
+  }
+  $('#noteBox').hidden=false;
+  $('#portrait').innerHTML=avatar(c.look,'neutral');
+  $('#cName').textContent=c.name;
+  $('#cSub').textContent=c.sub;
+  $('#cLine').textContent='「'+c.line+'」';
+  let n=`<dt>想表達</dt><dd>${c.need.map(t=>`<span class="tag need">${t}</span>`).join('')}</dd>`;
+  n+=`<dt>色調</dt><dd><span class="tag">${c.pref?c.pref.label:'自然協調就好'}</span></dd>`;
+  if(c.avoid.length)n+=`<dt>要避開</dt><dd>${c.avoid.map(t=>`<span class="tag avoid">${t}</span>`).join('')}</dd>`;
+  n+=`<dt>包裝</dt><dd><span class="tag">${packText(c.pack)}</span></dd>`;
+  n+=`<dt>花量</dt><dd><span class="tag">${c.stems[0]}–${c.stems[1]} 枝</span></dd>`;
+  $('#cNote').innerHTML=n;
+}
+function renderShelf(){
+  $('#shelf').innerHTML=FL.map(f=>`<button class="fcard" type="button" data-id="${f.id}" title="${f.name}：${f.meaning}">${thumbSvg(f.id,62)}<b>${f.name}</b><span class="tags">${f.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</span></button>`).join('');
+}
+function renderTop(){
+  $('#playerLabel').textContent='玩家：'+(S.player||'—');
+  $('#dayLabel').textContent=`已服務 ${S.served} 位顧客`;
+  $('#modeBtn').textContent=S.mode==='practice'?'回到接客':'插花練習模式';
+  $('#modeBtn').setAttribute('aria-pressed',String(S.mode==='practice'));
+  $('#coinLabel').innerHTML=`營業額 <b>$${S.coins}</b>`;
+  const avg=S.reviews.length?S.reviews.reduce((a,r)=>a+r.stars,0)/S.reviews.length:0;
+  $('#shopStar').innerHTML=`店評 <b>${S.reviews.length?'★ '+avg.toFixed(1):'—'}</b>`;
+  $('#wDay').textContent=S.player||'花語小舖';
+  $('#wScore').textContent=S.reviews.length?avg.toFixed(1):'—';
+  $('#wCount').textContent=S.reviews.length?`${S.reviews.length} 則評價`:'還沒有評價';
+  $('#wStars').textContent=S.reviews.length?'★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg)):'';
+  document.body.classList.toggle('hints-off',!S.hints);
+  $('#hintToggle').checked=S.hints;
+  const b=S.unread;
+  for(const id of['#phoneBadge','#appBadge']){const e=$(id);e.dataset.n=b;e.textContent=b||''}
+}
+function bouquetThumb(r){return `<svg viewBox="62 56 410 500" aria-hidden="true">${bouquetLayer(r.items,r.pack,{})}</svg>`}
+function renderReviews(){
+  const box=$('#rvScroll');
+  if(!S.reviews.length){
+    box.innerHTML=`<div class="empty"><svg viewBox="-58 -58 116 116">${F.rose_pink.draw(F.rose_pink.C)}</svg><br>還沒有評價。<br>把第一束花交給顧客，他的心得會出現在這裡。</div>`;return}
+  const avg=S.reviews.reduce((a,r)=>a+r.stars,0)/S.reviews.length;
+  const cnt=[5,4,3,2,1].map(s=>S.reviews.filter(r=>r.stars===s).length),mx=Math.max(1,...cnt);
+  let h=`<div class="sum"><div><div class="score">${avg.toFixed(1)}</div><div class="st" style="margin:0">${'★'.repeat(Math.round(avg))}<span class="off">${'★'.repeat(5-Math.round(avg))}</span></div></div><div class="dist">${cnt.map((n,i)=>`<div><span>${5-i}</span><i><u style="width:${n/mx*100}%"></u></i></div>`).join('')}</div></div>`;
+  h+=S.reviews.slice().reverse().map(r=>{const c=CUS[r.cid];
+    return `<article class="rv"><div class="rv-head"><div class="rv-av">${avatar(c.look,r.stars>=4?'happy':r.stars===3?'neutral':'sad','22 6 120 130')}</div><div><b>${c.nick}</b><small>${r.time}</small></div>${stars(r.stars)}</div><div class="rv-body"><p>${r.text}</p><div class="rv-pic">${bouquetThumb(r)}</div></div><div class="rv-tags">${r.tags.map(t=>`<span>${t}</span>`).join('')}</div></article>`}).join('');
+  box.innerHTML=h;
+}
+function renderGuide(){
+  $('#gdScroll').innerHTML=FL.map(f=>`<div class="g-item">${thumbSvg(f.id,58)}<div><b>${f.name}</b><p>${f.meaning}</p><div class="g-tags">${f.tags.map(t=>`<span>${t}</span>`).join('')}<span>${FAMILY_LABEL[f.family]}</span></div></div></div>`).join('');
+}
+
+/* ================= phone ================= */
+function showView(v){
+  for(const id of['vHome','vReviews','vGuide','vGallery'])$('#'+id).hidden=id!==v;
+  if(v==='vReviews'){S.unread=0;renderTop();renderReviews()}
+}
+function notify(html){
+  const n=$('#notif');n.innerHTML=html;n.classList.add('show');
+  const p=$('#phone');p.classList.remove('buzz');void p.offsetWidth;p.classList.add('buzz');
+  clearTimeout(notify.t);notify.t=setTimeout(()=>n.classList.remove('show'),3800);
+}
+function openPhone(o){document.body.classList.toggle('phone-open',o)}
+
+/* ================= flow ================= */
+function startCustomer(){
+  S.cur=pickCustomer();S.items=[];S.locked=false;S.pop=-1;
+  renderCustomer();renderWork();renderTop();
+}
+function startGame(){S.mode='work';S.stash=[];startCustomer();save()}
+function setMode(m){
+  if(m===S.mode||S.locked)return;
+  const other=S.stash;S.stash=S.items;S.items=other;S.mode=m;S.pop=-1;
+  renderCustomer();renderWork();renderTop();
+}
+function addFlower(id,pos){
+  if(S.locked||S.items.length>=MAXN)return;
+  const p=pos?clampPos(pos.x,pos.y):autoPos(S.items);
+  S.items.push({id,x:Math.round(p.x),y:Math.round(p.y)});
+  S.pop=S.items.length-1;renderWork();
+}
+function submit(){
+  if(S.mode!=='work'||S.locked||S.items.length<2)return;
+  S.locked=true;
+  const c=S.cur,r=evaluate(c,S.items,S.pack),text=reviewText(c,r),gain=COINS[r.stars],t=clockStr();
+  const rec={cid:c.id,time:t,stars:r.stars,text,tags:r.tags,items:S.items.map(i=>({id:i.id,x:i.x,y:i.y})),pack:{t:S.pack.t,s:S.pack.s},coins:gain};
+  S.lastRec=rec;S.reviews.push(rec);S.coins+=gain;S.served++;S.unread++;
+  save();renderTop();renderReviews();renderWork();
+  const mood=r.stars>=4?'happy':r.stars===3?'neutral':'sad';
+  $('#rPortrait').innerHTML=avatar(c.look,mood);
+  $('#rQuote').textContent='「'+rand(REACT[r.stars])+'」';
+  $('#rStars').innerHTML=bigStars(r.stars);
+  const P=[['花語契合',r.parts.meaning],['配色',r.parts.color],['構圖',r.parts.comp],['包裝',r.parts.pack]];
+  $('#rBars').innerHTML=P.map(p=>`<div class="bar"><span>${p[0]}</span><i><u data-w="${pct(p[1])}"></u></i><span>${pct(p[1])}%</span></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#rBars u').forEach(u=>u.style.width=u.dataset.w+'%')));
+  const tips=[];
+  if(r.missing.length)tips.push(`還缺少的花語：<b>${r.missing.join('、')}</b>`);
+  if(r.avoidHit.length)tips.push(`踩到顧客要避開的意思：<b>${r.avoidHit.join('、')}</b>`);
+  if(r.packMiss)tips.push(`顧客想要的包裝：<b>${r.packMiss}</b>`);
+  if(r.stemNote==='few')tips.push('花量偏少，可以再多插幾枝。');
+  if(r.stemNote==='many')tips.push('花量偏多，顧客想要比較簡單的。');
+  if(r.crowd)tips.push('有花朵擠在一起，拉開一點距離會更好看。');
+  if(r.colorLow)tips.push('色調和顧客的偏好不太一致。');
+  $('#rTips').innerHTML=tips.length?tips.join('<br>'):'<b>花語、配色、包裝和構圖都很到位。</b>';
+  $('#rReward').textContent=`評價已傳到手機的「花評」。營業額 +$${gain}`;
+  $('#reactOv').hidden=false;
+  setTimeout(()=>notify(`<b>花評・${t}</b>${esc(c.nick)} 給了你 ${'★'.repeat(r.stars)}`),500);
+}
+function next(){$('#reactOv').hidden=true;startCustomer();save()}
+
+/* ================= works gallery (shared via Flask when available) ================= */
+const API='/api/works',LKEY='hana-goyomi-works-v1';
+const localWorks=()=>{try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return[]}};
+function saveLocalWork(w){try{const a=localWorks();a.push(Object.assign({id:'L'+Date.now(),created:Date.now()},w));localStorage.setItem(LKEY,JSON.stringify(a.slice(-40)))}catch(e){}}
+async function fetchWorks(){
+  try{const r=await fetch(API+'?limit=60',{cache:'no-store'});if(!r.ok)throw new Error('http');const j=await r.json();S.online=true;return j.works||[]}
+  catch(e){S.online=false;return localWorks().slice().reverse()}
+}
+async function postWork(w){
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(w)});
+    if(r.status===429){S.online=true;return 'busy'}
+    if(!r.ok)throw new Error('http');S.online=true;return 'ok'}
+  catch(e){S.online=false;saveLocalWork(w);return 'offline'}
+}
+const fmtTime=ms=>{const d=new Date(ms);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+async function loadGallery(){
+  $('#gaScroll').innerHTML='<div class="empty">讀取中…</div>';
+  S.works=await fetchWorks();renderGallery();
+}
+function renderGallery(){
+  const box=$('#gaScroll');
+  let list=S.works.filter(w=>Array.isArray(w.items)&&w.items.every(i=>F[i.id]));
+  if(S.tab==='mine')list=list.filter(w=>w.player===S.player);
+  let h=S.online?'':'<div class="offline">目前沒有連上作品伺服器，只能看到這台裝置上的作品。部署 Flask 版本後，所有玩家的作品就會共用。</div>';
+  if(!list.length){
+    h+=`<div class="empty">${S.tab==='mine'?'你還沒有上傳作品。':'還沒有作品。'}<br>在插花畫面按「上傳作品」，作品就會出現在這裡。</div>`;
+  }else{
+    h+='<div class="wgrid">'+list.map(w=>`<figure class="wk"><div class="wk-pic">${bouquetThumb(w)}</div><figcaption><b>${esc(w.title||'未命名作品')}</b><span class="by">by ${esc(w.player)}</span><small>${fmtTime(w.created)}</small></figcaption></figure>`).join('')+'</div>';
+  }
+  box.innerHTML=h;
+  document.querySelectorAll('#gaTabs button[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===S.tab)));
+}
+function openGallery(){showView('vGallery');loadGallery()}
+function openUpload(draft){
+  if(!draft||draft.items.length<2)return;
+  S.draft={items:draft.items.map(i=>({id:i.id,x:i.x,y:i.y})),pack:{t:draft.pack.t,s:draft.pack.s}};
+  $('#upPic').innerHTML=bouquetThumb(S.draft);
+  $('#upTitle').value='';$('#upMsg').textContent='';$('#upWho').textContent=S.player;
+  $('#upOv').hidden=false;$('#upTitle').focus();
+}
+async function doUpload(){
+  if(!S.draft)return;
+  const go=$('#upGo');go.disabled=true;
+  const w={player:S.player,title:$('#upTitle').value.trim().slice(0,16),items:S.draft.items,pack:S.draft.pack};
+  const res=await postWork(w);
+  go.disabled=false;
+  if(res==='busy'){$('#upMsg').textContent='上傳太頻繁，請等幾秒後再按一次上傳。';return}
+  const ok=res==='ok';
+  $('#upOv').hidden=true;S.draft=null;
+  notify(ok?'<b>作品欣賞</b>作品已上傳，大家都看得到':'<b>作品欣賞</b>已存到這台裝置（目前沒有連上作品伺服器）');
+  if(!$('#vGallery').hidden)loadGallery();
+}
+
+/* ================= drag & drop (free placement) ================= */
+const work=$('#work');
+function toSvg(e){const m=work.getScreenCTM();if(!m)return null;const p=work.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse())}
+function inWork(e){const r=work.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}
+let drag=null,raf=0;
+function beginDrag(e,payload){
+  if(S.locked||e.button>0)return;
+  drag={payload,x:e.clientX,y:e.clientY,moved:false,ghost:null,pid:e.pointerId,touch:e.pointerType==='touch',off:{x:0,y:0}};
+  if(payload.type==='slot'){const p=toSvg(e),it=S.items[payload.index];if(p&&it)drag.off={x:p.x-it.x,y:p.y-it.y}}
+  window.addEventListener('pointermove',onMove);
+  window.addEventListener('pointerup',onUp);
+  window.addEventListener('pointercancel',onCancel);
+}
+function endDrag(){
+  window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',onCancel);
+  if(drag&&drag.ghost)drag.ghost.remove();
+  work.classList.remove('dragging','discard');
+  drag=null;
+}
+function onMove(e){
+  if(!drag||e.pointerId!==drag.pid)return;
+  if(!drag.moved){
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+    if(drag.touch&&drag.payload.type==='shelf'){endDrag();return}
+    drag.moved=true;work.classList.add('dragging');
+    if(drag.payload.type==='shelf'){
+      const g=document.createElement('div');g.className='dragghost';g.innerHTML=thumbSvg(drag.payload.id,84);document.body.appendChild(g);drag.ghost=g;
+    }
+  }
+  if(drag.payload.type==='shelf'){drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';return}
+  const out=!inWork(e);drag.out=out;work.classList.toggle('discard',out);
+  const p=toSvg(e),it=S.items[drag.payload.index];
+  if(p&&it&&!out){
+    const q=clampPos(p.x-drag.off.x,p.y-drag.off.y);it.x=Math.round(q.x);it.y=Math.round(q.y);
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;renderWork()});
+  }
+}
+function onUp(e){
+  if(!drag||e.pointerId!==drag.pid)return;
+  const d=drag,inside=inWork(e),p=toSvg(e);
+  endDrag();
+  if(!d.moved){
+    if(d.payload.type==='shelf')addFlower(d.payload.id);
+    else{S.items.splice(d.payload.index,1);renderWork()}
+    return;
+  }
+  if(d.payload.type==='shelf'){if(inside&&p)addFlower(d.payload.id,p)}
+  else{if(!inside)S.items.splice(d.payload.index,1);renderWork()}
+}
+function onCancel(e){if(drag&&e.pointerId===drag.pid){endDrag();renderWork()}}
+
+/* ================= title art ================= */
+function renderTitleArt(){
+  const demo=[{id:'rose_pink',x:268,y:128},{id:'sunflower',x:190,y:178},{id:'lily',x:346,y:172},{id:'hydrangea',x:132,y:236},{id:'tulip',x:404,y:232},{id:'eucalyptus',x:228,y:230},{id:'carnation',x:312,y:232}];
+  $('#titleArt').innerHTML=bouquetLayer(demo,PACKS[3],{});
+  $('#brandIcon').innerHTML=`<svg viewBox="-58 -58 116 116" width="38" height="38"><g filter="url(#wobS)">${dRose(F.rose_red.C)}</g></svg>`;
+}
+
+/* ================= wiring ================= */
+function getName(){
+  const n=$('#nameInput').value.trim();
+  if(!n){$('#nameErr').textContent='請先輸入玩家名稱';$('#nameInput').focus();return null}
+  $('#nameErr').textContent='';return n.slice(0,12);
+}
+function init(){
+  renderTitleArt();renderShelf();renderGuide();
+  const has=load();
+  $('#contBtn').hidden=!has;
+  $('#nameInput').value=S.player;
+  renderTop();renderReviews();
+  $('#startBtn').onclick=()=>{
+    const n=getName();if(!n)return;
+    S.player=n;S.served=0;S.coins=0;S.reviews=[];S.recent=[];S.unread=0;
+    $('#title').hidden=true;renderReviews();startGame();
+  };
+  $('#contBtn').onclick=()=>{
+    const n=getName();if(!n)return;
+    S.player=n;S.unread=0;$('#title').hidden=true;startGame();
+  };
+  $('#nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')($('#contBtn').hidden?$('#startBtn'):$('#contBtn')).click()});
+  $('#shelf').addEventListener('pointerdown',e=>{const b=e.target.closest('.fcard');if(b)beginDrag(e,{type:'shelf',id:b.dataset.id})});
+  $('#shelf').addEventListener('click',e=>{const b=e.target.closest('.fcard');if(b&&e.detail===0)addFlower(b.dataset.id)});
+  work.addEventListener('pointerdown',e=>{const h=e.target.closest('.head');if(h)beginDrag(e,{type:'slot',index:+h.dataset.i})});
+  $('#packbar').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||S.locked)return;const k=PACKS[+b.dataset.p];S.pack={t:k.t,s:k.s};renderWork()});
+  $('#submitBtn').onclick=submit;
+  $('#clearBtn').onclick=()=>{S.items=[];renderWork()};
+  $('#modeBtn').onclick=()=>setMode(S.mode==='work'?'practice':'work');
+  $('#upBtn').onclick=()=>openUpload({items:S.items,pack:S.pack});
+  $('#rUpload').onclick=()=>openUpload(S.lastRec);
+  $('#upCancel').onclick=()=>{$('#upOv').hidden=true};
+  $('#upGo').onclick=doUpload;
+  $('#upTitle').addEventListener('keydown',e=>{if(e.key==='Enter')doUpload()});
+  $('#nextBtn').onclick=next;
+  $('#hintToggle').onchange=e=>{S.hints=e.target.checked;renderTop();save()};
+  $('#appReviews').onclick=()=>showView('vReviews');
+  $('#appGuide').onclick=()=>showView('vGuide');
+  $('#appGallery').onclick=openGallery;
+  $('#gaTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='gaRefresh'){loadGallery();return}if(b.dataset.t){S.tab=b.dataset.t;renderGallery()}});
+  $('#homeBar').onclick=()=>showView('vHome');
+  document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>showView('vHome'));
+  $('#phoneBtn').onclick=()=>openPhone(true);
+  $('#phoneClose').onclick=()=>openPhone(false);
+  $('#phoneCol').addEventListener('click',e=>{if(e.target.id==='phoneCol')openPhone(false)});
+  $('#notif').onclick=()=>{showView('vReviews');$('#notif').classList.remove('show')};
+  work.addEventListener('dragstart',e=>e.preventDefault());
+  S.cur=CU[0];renderCustomer();renderWork();
+}
+init();
+window.__game={S,FL,CU,evaluate,addFlower,submit,next,startGame};
+})();
+</script>
+
+</body>
+</html>
