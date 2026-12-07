@@ -257,7 +257,7 @@ h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.25;text-wrap:balanc
   <header class="top">
     <div class="brand" id="brandMark"><span id="brandIcon"></span><span class="brand-name">花語小舖</span></div>
     <div class="stats">
-      <span class="pill" id="dayLabel">第 1 天</span>
+      <span class="pill" id="dayLabel">顧客 1/3</span>
       <span class="pill" id="coinLabel">營業額 <b>$0</b></span>
       <span class="pill" id="shopStar">店評 <b>—</b></span>
     </div>
@@ -313,7 +313,7 @@ h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.25;text-wrap:balanc
 
           <section class="view home" id="vHome">
             <div class="widget">
-              <small id="wDay">第 1 天</small>
+              <small id="wDay">花語小舖</small>
               <div class="big"><span id="wScore">—</span><em id="wCount">還沒有評價</em></div>
               <div class="stars" id="wStars"></div>
             </div>
@@ -378,17 +378,17 @@ h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.25;text-wrap:balanc
     <div class="tips" id="rTips"></div>
     <div class="reward">
       <p id="rReward"></p>
-      <button class="btn primary" id="nextBtn" type="button">送走顧客</button>
+      <button class="btn primary" id="nextBtn" type="button">完成</button>
     </div>
   </div>
 </div>
 
 <div class="overlay" id="dayOv" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="今日結算">
-    <h2 id="dTitle">第 1 天打烊</h2>
+    <h2 id="dTitle">今日打烊</h2>
     <p id="dSub" style="color:var(--ink2);margin:6px 0 0"></p>
     <ul class="daylist" id="dList"></ul>
-    <div class="reward"><p id="dReward"></p><button class="btn primary" id="dayNext" type="button">明天繼續營業</button></div>
+    <div class="reward"><p id="dReward"></p><button class="btn primary" id="dayNext" type="button">繼續營業</button></div>
   </div>
 </div>
 
@@ -499,6 +499,55 @@ const FL=[
  {id:'eucalyptus',name:'尤加利',family:'green',kind:'filler',tags:['新生','寧靜'],meaning:'新生、恩賜、清新安定',leaf:0,C:{base:'#a6c2ad',light:'#d0e2d3',dark:'#6f917c',line:'#47695a'},draw:dEuc},
  {id:'gyp',name:'滿天星',family:'white',kind:'filler',tags:['純真','體貼'],meaning:'純真、守護、甘願陪伴',leaf:0,C:{base:'#ffffff',light:'#ffffff',dark:'#e9dfe5',line:'#a995a3'},draw:dGyp}
 ];
+
+const dKikyo=C=>{
+  let s=ring(5,0,()=>`<path d="${pAcute(47,19)}" ${sk(C.base,C.line)}/><path d="M0,-6L0,-40" stroke="${C.dark}" stroke-width="1.8" opacity=".7" stroke-linecap="round"/><path d="${pAcute(30,9)}" transform="translate(0,-3)" fill="${C.light}" opacity=".5"/>`);
+  s+=ring(5,36,()=>`<path d="M0,0L0,-15" stroke="${C.line}" stroke-width="1.4" stroke-linecap="round"/><circle cy="-17" r="2.4" fill="#f6e08a" stroke="${C.line}" stroke-width=".8"/>`);
+  return s+`<circle r="5" ${sk(C.dark,C.line,1.2)}/>`;
+};
+const dHyac=C=>{
+  let s=`<path d="M0,44L0,-40" stroke="#5f8a52" stroke-width="5" stroke-linecap="round"/>`;
+  const r=mulberry(21);
+  for(let i=9;i>=0;i--){const y=34-i*7.8,w=17*(1-i/12);
+    for(const k of[-1.1,-.4,.4,1.1]){const x=k*w+(r()-.5)*3,col=r()>.5?C.base:C.dark;
+      s+=`<circle cx="${x.toFixed(1)}" cy="${(y+(r()-.5)*3).toFixed(1)}" r="${(5.4-i*.22).toFixed(1)}" fill="${col}" stroke="${C.line}" stroke-width="1"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="${C.light}"/>`}}
+  return s;
+};
+const dPeony=C=>{
+  let s=ring(7,0,()=>`<path d="${pFan(45,22)}" ${sk(C.base,C.line,1.4)}/>`);
+  s+=ring(6,25,()=>`<path d="${pFan(35,19)}" ${sk(C.light,C.line,1.3)}/><path d="M0,-6L0,-24" stroke="${C.dark}" stroke-width="1.4" opacity=".6" stroke-linecap="round"/>`);
+  s+=ring(5,10,()=>`<path d="${pFan(25,14)}" ${sk(C.base,C.line,1.3)}/>`);
+  s+=ring(5,0,()=>`<path d="${pFan(14,8)}" ${sk(C.dark,C.line,1.1)}/>`);
+  for(let k=0;k<9;k++){const a=k*TAU/9;s+=`<circle cx="${(Math.cos(a)*6).toFixed(1)}" cy="${(Math.sin(a)*6).toFixed(1)}" r="1.8" fill="#f2c04a"/>`}
+  return s;
+};
+const dCosmos=C=>{
+  const pet=`M0,0C-15,-8 -19,-30 -13,-42L-6,-38L0,-44L6,-38L13,-42C19,-30 15,-8 0,0Z`;
+  let s=ring(8,0,()=>`<path d="${pet}" ${sk(C.base,C.line,1.4)}/><path d="M0,-8L0,-34M-6,-10L-8,-30M6,-10L8,-30" stroke="${C.dark}" stroke-width="1.2" fill="none" opacity=".6" stroke-linecap="round"/><path d="M-4,-14C-9,-24 -8,-32 -4,-38" stroke="${C.light}" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>`);
+  return s+`<circle r="8" ${sk('#f1b93a','#b8791b',1.4)}/><circle cx="-2" cy="-2" r="3" fill="#ffe08a"/>`;
+};
+const dCalla=C=>{
+  let s=`<path d="M0,40C-30,28 -36,-6 -25,-32C-20,-42 -10,-48 -2,-48C6,-50 14,-46 24,-54C21,-40 28,-24 23,-4C19,22 10,34 0,40Z" ${sk(C.base,C.line,1.6)}/>`;
+  s+=`<path d="M-8,32C-24,14 -24,-12 -15,-30C-8,-38 2,-37 9,-31C15,-12 12,16 -8,32Z" fill="${C.dark}" opacity=".55"/>`;
+  s+=`<path d="M-14,-24C-22,-8 -20,12 -10,26" stroke="${C.light}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`;
+  s+=`<path d="M-1,28L-1,-16" stroke="#8a6a1a" stroke-width="9.5" stroke-linecap="round"/><path d="M-1,28L-1,-16" stroke="#f2c04a" stroke-width="6.5" stroke-linecap="round"/>`;
+  return s;
+};
+const dOrchid=C=>{
+  let s=`<path d="${pRound(32,15)}" ${sk(C.base,C.line)}/>`;
+  s+=[142,218].map(a=>rot(a,`<path d="${pRound(30,12)}" ${sk(C.base,C.line)}/>`)).join('');
+  s+=[-1,1].map(d=>`<ellipse cx="${d*25}" cy="-3" rx="27" ry="21" transform="rotate(${d*14} ${d*25} -3)" ${sk(C.base,C.line)}/><ellipse cx="${d*27}" cy="-7" rx="14" ry="8" transform="rotate(${d*14} ${d*27} -7)" fill="${C.dark}" opacity=".55"/>`).join('');
+  s+=`<path d="M0,-2C-9,2 -12,14 -6,22C-3,26 3,26 6,22C12,14 9,2 0,-2Z" ${sk('#c64c86','#7a1f52',1.4)}/><path d="M0,6L0,20" stroke="#f5d3e6" stroke-width="2" stroke-linecap="round"/>`;
+  return s+`<circle cy="-4" r="5" ${sk('#fff6ef','#b07a95',1.2)}/>`;
+};
+FL.push(
+ {id:'kikyo',name:'桔梗',family:'cool',tags:['忠誠','愛慕'],meaning:'永恆不變的愛、誠實',leaf:1,C:{base:'#8b6fd1',light:'#c4b3f0',dark:'#5e45a8',line:'#40307a'},draw:dKikyo},
+ {id:'hyacinth',name:'風信子',family:'pink',tags:['新生','愛慕'],meaning:'重生、喜悅、傾慕',leaf:1,C:{base:'#e58fb8',light:'#ffd0e4',dark:'#c25c8e',line:'#8c3560'},draw:dHyac},
+ {id:'peony',name:'牡丹',family:'pink',tags:['祝福','團圓'],meaning:'富貴、圓滿、幸福',leaf:1,scale:.95,C:{base:'#f4a6c0',light:'#ffdbe6',dark:'#d9729a',line:'#a0446a'},draw:dPeony},
+ {id:'cosmos',name:'波斯菊',family:'pink',tags:['純真','寧靜'],meaning:'少女的純真、和諧、永遠快樂',leaf:1,C:{base:'#f08ab4',light:'#ffc6dc',dark:'#c85a88',line:'#923a60'},draw:dCosmos},
+ {id:'calla',name:'海芋',family:'white',tags:['祝福','忠誠'],meaning:'純潔、優雅、永恆的愛',leaf:1,C:{base:'#fffdfa',light:'#ffffff',dark:'#e3dac9',line:'#a89a84'},draw:dCalla},
+ {id:'orchid',name:'蝴蝶蘭',family:'white',tags:['祝福','希望'],meaning:'幸福向你飛來、高雅',leaf:0,C:{base:'#fffafa',light:'#ffffff',dark:'#f1d3e0',line:'#b07a95'},draw:dOrchid}
+);
 const F={};FL.forEach(f=>F[f.id]=f);
 const FAMILY_LABEL={warm:'暖色',pink:'粉色',white:'白色',cool:'冷色',green:'綠色'};
 
@@ -538,17 +587,18 @@ function container(pk){
 <path d="M${VX-20},${VY+14}C${VX-24},${VY+50} ${VX-40},${VY+84} ${VX-44},${VY+118}" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity=".75"/>
 <path d="M${VX+22},${VY+84}C${VX+36},${VY+104} ${VX+40},${VY+120} ${VX+30},${VY+138}" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".5"/>`};
   const A=pk.s===0,inner=A?'#efdcbc':'#fff1ee',outer=A?'#d6b085':'#f2bfcb',line=A?'#8a6238':'#a8546a';
-  const back=`<path d="M${VX-122},296C${VX-112},330 ${VX-60},470 ${VX-16},536L${VX+16},536C${VX+60},470 ${VX+112},330 ${VX+122},296Q${VX+60},322 ${VX},314Q${VX-60},322 ${VX-122},296Z" fill="${inner}" stroke="${line}" stroke-width="2" stroke-linejoin="round"/>
-<path d="M${VX-96},310C${VX-70},350 ${VX-40},400 ${VX-30},440" fill="none" stroke="${line}" stroke-width="1.4" opacity=".4"/>`;
-  let front=`<path d="M${VX-104},338C${VX-92},400 ${VX-50},480 ${VX-14},534Q${VX},542 ${VX+14},534C${VX+50},480 ${VX+92},400 ${VX+104},338Q${VX+52},374 ${VX},350Q${VX-52},374 ${VX-104},338Z" fill="${outer}" stroke="${line}" stroke-width="2.2" stroke-linejoin="round"/>
-<path d="M${VX+60},366C${VX+52},420 ${VX+30},480 ${VX+14},530Q${VX+40},470 ${VX+66},376Z" fill="${line}" opacity=".16"/>
-<path d="M${VX-70},372L${VX-18},522M${VX+8},360L${VX+4},524" fill="none" stroke="${line}" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>`;
-  if(A){front+=`<path d="M${VX-52},434Q${VX},452 ${VX+52},434" fill="none" stroke="#6b4628" stroke-width="4.5" stroke-linecap="round"/><path d="M${VX},446C${VX-22},424 ${VX-34},444 ${VX-18},452C${VX-8},456 ${VX-2},450 ${VX},446ZM${VX},446C${VX+22},424 ${VX+34},444 ${VX+18},452C${VX+8},456 ${VX+2},450 ${VX},446Z" fill="#8a5a36" stroke="#4a2e18" stroke-width="1.4"/><path d="M${VX},448L${VX-10},474M${VX},448L${VX+10},472" stroke="#6b4628" stroke-width="3" stroke-linecap="round" fill="none"/>`}
+  const back=`<path d="M${VX-86},300C${VX-80},338 ${VX-46},470 ${VX-16},536L${VX+16},536C${VX+46},470 ${VX+80},338 ${VX+86},300Q${VX+44},320 ${VX},314Q${VX-44},320 ${VX-86},300Z" fill="${inner}" stroke="${line}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M${VX-66},314C${VX-50},352 ${VX-34},400 ${VX-26},440" fill="none" stroke="${line}" stroke-width="1.4" opacity=".4"/>`;
+  let front=`<path d="M${VX-72},340C${VX-66},402 ${VX-40},480 ${VX-14},534Q${VX},542 ${VX+14},534C${VX+40},480 ${VX+66},402 ${VX+72},340Q${VX+36},372 ${VX},352Q${VX-36},372 ${VX-72},340Z" fill="${outer}" stroke="${line}" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M${VX+44},368C${VX+38},420 ${VX+26},480 ${VX+14},530Q${VX+32},470 ${VX+48},378Z" fill="${line}" opacity=".16"/>
+<path d="M${VX-46},374L${VX-16},522M${VX+8},362L${VX+4},524" fill="none" stroke="${line}" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>`;
+  const bow=(a)=>`<g transform="translate(${VX} 446) scale(.72) translate(${-VX} -446)">${a}</g>`;
+  if(A){front+=`<path d="M${VX-38},436Q${VX},452 ${VX+38},436" fill="none" stroke="#6b4628" stroke-width="4.5" stroke-linecap="round"/>`+bow(`<path d="M${VX},446C${VX-22},424 ${VX-34},444 ${VX-18},452C${VX-8},456 ${VX-2},450 ${VX},446ZM${VX},446C${VX+22},424 ${VX+34},444 ${VX+18},452C${VX+8},456 ${VX+2},450 ${VX},446Z" fill="#8a5a36" stroke="#4a2e18" stroke-width="1.4"/><path d="M${VX},448L${VX-10},474M${VX},448L${VX+10},472" stroke="#6b4628" stroke-width="3" stroke-linecap="round" fill="none"/>`)}
   else{
-    front+=[[-40,380],[30,372],[-14,410],[46,420],[-48,440],[10,458],[-24,490],[22,494],[0,516]].map(d=>`<circle cx="${VX+d[0]}" cy="${d[1]}" r="2.6" fill="#fff" opacity=".6"/>`).join('');
-    front+=`<path d="M${VX-52},436Q${VX},454 ${VX+52},436" fill="none" stroke="#b8355a" stroke-width="9" stroke-linecap="round"/><path d="M${VX},446C${VX-30},418 ${VX-48},444 ${VX-28},456C${VX-14},462 ${VX-3},454 ${VX},446ZM${VX},446C${VX+30},418 ${VX+48},444 ${VX+28},456C${VX+14},462 ${VX+3},454 ${VX},446Z" fill="#d0486c" stroke="#6f1a30" stroke-width="1.5"/><path d="M${VX-3},450L${VX-16},484L${VX-6},480L${VX-2},490ZM${VX+3},450L${VX+16},484L${VX+6},480L${VX+2},490Z" fill="#b8355a" stroke="#6f1a30" stroke-width="1.2"/><circle cx="${VX}" cy="447" r="6" fill="#b8355a" stroke="#6f1a30" stroke-width="1.4"/>`;
+    front+=[[-30,380],[28,372],[-12,410],[26,424],[-24,448],[8,462],[-14,492],[14,496],[0,516]].map(d=>`<circle cx="${VX+d[0]}" cy="${d[1]}" r="2.6" fill="#fff" opacity=".6"/>`).join('');
+    front+=`<path d="M${VX-38},436Q${VX},454 ${VX+38},436" fill="none" stroke="#b8355a" stroke-width="8" stroke-linecap="round"/>`+bow(`<path d="M${VX},446C${VX-30},418 ${VX-48},444 ${VX-28},456C${VX-14},462 ${VX-3},454 ${VX},446ZM${VX},446C${VX+30},418 ${VX+48},444 ${VX+28},456C${VX+14},462 ${VX+3},454 ${VX},446Z" fill="#d0486c" stroke="#6f1a30" stroke-width="1.5"/><path d="M${VX-3},450L${VX-16},484L${VX-6},480L${VX-2},490ZM${VX+3},450L${VX+16},484L${VX+6},480L${VX+2},490Z" fill="#b8355a" stroke="#6f1a30" stroke-width="1.2"/><circle cx="${VX}" cy="447" r="6" fill="#b8355a" stroke="#6f1a30" stroke-width="1.4"/>`);
   }
-  return{mouth:44,by:434,lt:[.6,.78],back,front};
+  return{mouth:30,by:434,lt:[.6,.78],back,front};
 }
 function stemGeom(it,L){
   let bx=VX+(it.x-VX)*.14;bx=Math.max(VX-L.mouth+6,Math.min(VX+L.mouth-6,bx));
@@ -791,11 +841,11 @@ function renderShelf(){
   $('#shelf').innerHTML=FL.map(f=>`<button class="fcard" type="button" data-id="${f.id}" title="${f.name}：${f.meaning}">${thumbSvg(f.id,62)}<b>${f.name}</b><span class="tags">${f.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</span></button>`).join('');
 }
 function renderTop(){
-  $('#dayLabel').textContent=`第 ${S.day} 天（${Math.min(S.qi+1,3)}/3）`;
+  $('#dayLabel').textContent=`顧客 ${Math.min(S.qi+1,3)}/3`;
   $('#coinLabel').innerHTML=`營業額 <b>$${S.coins}</b>`;
   const avg=S.reviews.length?S.reviews.reduce((a,r)=>a+r.stars,0)/S.reviews.length:0;
   $('#shopStar').innerHTML=`店評 <b>${S.reviews.length?'★ '+avg.toFixed(1):'—'}</b>`;
-  $('#wDay').textContent=`第 ${S.day} 天`;
+  $('#wDay').textContent='花語小舖';
   $('#wScore').textContent=S.reviews.length?avg.toFixed(1):'—';
   $('#wCount').textContent=S.reviews.length?`${S.reviews.length} 則評價`:'還沒有評價';
   $('#wStars').textContent=S.reviews.length?'★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg)):'';
@@ -813,7 +863,7 @@ function renderReviews(){
   const cnt=[5,4,3,2,1].map(s=>S.reviews.filter(r=>r.stars===s).length),mx=Math.max(1,...cnt);
   let h=`<div class="sum"><div><div class="score">${avg.toFixed(1)}</div><div class="st" style="margin:0">${'★'.repeat(Math.round(avg))}<span class="off">${'★'.repeat(5-Math.round(avg))}</span></div></div><div class="dist">${cnt.map((n,i)=>`<div><span>${5-i}</span><i><u style="width:${n/mx*100}%"></u></i></div>`).join('')}</div></div>`;
   h+=S.reviews.slice().reverse().map(r=>{const c=CUS[r.cid];
-    return `<article class="rv"><div class="rv-head"><div class="rv-av">${avatar(c.look,r.stars>=4?'happy':r.stars===3?'neutral':'sad','22 6 120 130')}</div><div><b>${c.nick}</b><small>第 ${r.day} 天 ${r.time}</small></div>${stars(r.stars)}</div><div class="rv-body"><p>${r.text}</p><div class="rv-pic">${bouquetThumb(r)}</div></div><div class="rv-tags">${r.tags.map(t=>`<span>${t}</span>`).join('')}</div></article>`}).join('');
+    return `<article class="rv"><div class="rv-head"><div class="rv-av">${avatar(c.look,r.stars>=4?'happy':r.stars===3?'neutral':'sad','22 6 120 130')}</div><div><b>${c.nick}</b><small>${r.time}</small></div>${stars(r.stars)}</div><div class="rv-body"><p>${r.text}</p><div class="rv-pic">${bouquetThumb(r)}</div></div><div class="rv-tags">${r.tags.map(t=>`<span>${t}</span>`).join('')}</div></article>`}).join('');
   box.innerHTML=h;
 }
 function renderGuide(){
@@ -869,7 +919,7 @@ function submit(){
   if(r.colorLow)tips.push('色調和顧客的偏好不太一致。');
   $('#rTips').innerHTML=tips.length?tips.join('<br>'):'<b>花語、配色、包裝和構圖都很到位。</b>';
   $('#rReward').textContent=`評價已傳到手機的「花評」。營業額 +$${gain}`;
-  $('#nextBtn').textContent=S.qi>=2?'今天打烊':'送走顧客';
+  $('#nextBtn').textContent='完成';
   $('#reactOv').hidden=false;
   setTimeout(()=>notify(`<b>花評・${TIMES[S.qi]}</b>${c.nick} 給了你 ${'★'.repeat(r.stars)}`),500);
 }
@@ -880,8 +930,8 @@ function next(){
 }
 function showDay(){
   const t=S.today,avg=t.reduce((a,r)=>a+r.stars,0)/t.length,gain=t.reduce((a,r)=>a+r.coins,0);
-  $('#dTitle').textContent=`第 ${S.day} 天打烊`;
-  $('#dSub').textContent=`今天平均 ${avg.toFixed(1)} 顆星。花瓶洗乾淨，明天再開店。`;
+  $('#dTitle').textContent='今日打烊';
+  $('#dSub').textContent=`今天平均 ${avg.toFixed(1)} 顆星。把店整理一下，準備迎接下一批顧客。`;
   $('#dList').innerHTML=t.map(r=>{const c=CUS[r.cid];return `<li><div class="portrait">${avatar(c.look,r.stars>=4?'happy':r.stars===3?'neutral':'sad','22 6 120 130')}</div><span>${c.name}<br><small style="color:var(--ink2)">${r.tags[0]||''}</small></span>${stars(r.stars)}</li>`}).join('');
   $('#dReward').textContent=`今日營業額 $${gain}，累計 $${S.coins}`;
   $('#dayOv').hidden=false;
